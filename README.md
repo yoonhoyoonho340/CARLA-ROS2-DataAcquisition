@@ -1,149 +1,177 @@
-# 🚗 Self-Driving-Car-CARLA-ROS2 🚀
-A project to **develop a self-driving car** using the **CARLA simulator** and **ROS2 CARLA bridge**.
+# 🚗 Self-Driving-Car-CARLA-ROS2
 
-Here, we are aiming to build a software stack step by step to **drive a car in the CARLA simulator autonomously** with **ROS2 Humble**.
+A self-driving car stack on **CARLA 0.9.16** + **ROS 2 Humble**: waypoint navigation with
+collision avoidance (AEB), goal selection from RViz, keyboard manual control, NPC traffic,
+and a **YOLOPX dataset recorder** (images + detection / drivable-area / lane-line annotations).
 
-## ⚙️ Software Requirements
-1.  **Ubuntu 22.04**
-2.  **ROS2 Humble**
-3.  **CARLA 0.9.15**
-4.  **CARLA ROS2 HUMBLE bridge**
-5.  **Python 3.10.12**
+Originally based on [asujaykk/Self-Driving-Car-CARLA-ROS2](https://github.com/asujaykk/Self-Driving-Car-CARLA-ROS2),
+migrated from CARLA 0.9.15 to 0.9.16 with the ROS bridge switched to the
+[ika-rwth-aachen fork](https://github.com/ika-rwth-aachen/carla-ros-bridge).
 
-## 🤔 What is a self-driving car?
+## What runs
 
-A **self-driving car** is a vehicle equipped with **sensors, software, and control systems** that enable it to **navigate and drive itself without human input**.
-It **perceives its environment** (roads, traffic, pedestrians, obstacles), **makes decisions**, and **controls motion** (steering, acceleration, braking) to **reach a destination safely and efficiently**.
+| Component | What it does |
+|---|---|
+| `master_launch.py` | One command: CARLA bridge, ego (Dodge Charger 2020) + sensors + 8 NPC cars, route planner, controller, collision monitor, navigation HMI, manual-control window |
+| Collision monitor (AEB) | Camera-based (RGB + segmentation + depth): cruises up to 60 km/h, brakes behind obstacles, resumes when clear. Detection view window shows speed + status overlay |
+| RViz config | Road network, vehicle boxes, planned route, front camera — set goals by clicking |
+| `scripts/traffic_autopilot.py` | Makes NPC cars drive (CARLA Traffic Manager) |
+| `dataset_recorder` | Press `r` → records YOLOPX training data from KITTI-mounted 720p cameras |
 
-Self-driving cars use technologies like:
-1.  **Sensors:** cameras, lidar, radar, ultrasonic sensors.
-2.  **Software:** perception algorithms, planning, control, and decision-making systems.
-3.  **AI/ML:** for object detection, path planning, behavior prediction.
-4.  **Connectivity:** GPS, HD maps, sometimes V2X (vehicle-to-everything) communication.
+## Software requirements
 
+1. **Ubuntu 22.04**, **ROS 2 Humble**, **Python 3.10**
+2. **CARLA 0.9.16** (dedicated GPU; on a 4 GB GPU run Town01 and the default 8-NPC car file)
 
-## 🛠️ What do we need to build a self-driving car?
-1.  A vehicle
-2.  Required sensors attached to the vehicle.
-3.  A control system/master processing unit.
-4.  Actuators to control the vehicle based on the control signals from the controller.
-5.  A world to test the vehicle with different road conditions and scenarios.
+## Folder structure
 
-As we know, creating a test vehicle with the above requirements is expensive, and testing the vehicle with different scenarios is not an easy job.
-Instead, the **easy way is to use a simulator** where we can create a vehicle with complex sensors within a virtual world.
+Everything lives under one root — after installation you should have exactly this:
 
-In this project, we are going to use the **CARLA SIMULATOR** – a really heavy simulator (consider a performance laptop/workstation).
-And we can **read the sensor data** from this vehicle with the **Python API/ROS bridge**.
-Also, we can **control the vehicle** with the **API/ROS bridge**.
+    ~/CARLA/CARLA_PROJECT_MIGRATE/
+    ├── CARLA_0.9.16/                     CARLA simulator binary
+    ├── carla_env.zsh                     env script — source this in every terminal
+    ├── carla_selfdrive.rviz              RViz config used below
+    ├── yolopx_dataset/                   recorder output (created on first recording)
+    ├── ros2_bridge_ws/
+    │   └── ros-bridge/                   carla-ros-bridge workspace
+    │       ├── src/                      bridge source (tag v0.9.16 + 2 fixes)
+    │       ├── build/  install/  log/
+    └── carla_ros2_ws/                    this project's workspace
+        ├── build/  install/  log/
+        └── src/Self-Driving-Car-CARLA-ROS2/
+            ├── README.md                 you are here
+            ├── MANUAL_LAUNCH.md          per-node startup (alternative to master_launch)
+            ├── car_definition_file.json       DEFAULT: ego + sensors + 8 NPC cars
+            ├── car_definition_file_full.json  ego + sensors + all 24 NPC cars
+            ├── requirements.txt
+            ├── scripts/                  traffic_autopilot.py
+            └── src/                      ros2 packages: navigation, task_launch,
+                                          collision_avoidance_system
 
-## ⚠️ Prerequisite
-1.  A PC with **Ubuntu 22.04 OS** installed (with dedicated graphics).
-2.  Basic software packages required in the root for whole project, Open a new terminal and install them with below commands.
+**The two car files** contain the *same* ego vehicle (Dodge Charger 2020) with the *same*
+sensor set — they differ only in how many NPC cars spawn with it:
+`car_definition_file.json` (default) has 8 NPCs at fixed spawn points, safe for a 4 GB GPU;
+`car_definition_file_full.json` has all 24 catalog cars and needs a bigger GPU
+(25 vehicles crashes a 4 GB card). Switch with
+`CARLA_OBJECTS_FILE=car_definition_file_full.json ros2 launch task_launch master_launch.py`.
 
-        sudo apt install python3-pip
-        pip install shapely
-        pip install opencv-python
-        pip install carla
-        pip install transforms3d
-        pip install "numpy<2.0"
-        pip install networkx
-        pip install pygame
-    
-4.  **ROS2 Humble** installed.
+## Installation
 
-    Follow the official page of ROS2 for installation: [https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
-5.  **CARLA 0.9.15.0 simulator** installed.
+Base Python packages:
 
-    create A folder named 'CARLA_PROJECT' for all data
-    
-        mkdir CARLA_PROJECT
-    create workspace folder for carla ros2 bridge
+    sudo apt install python3-pip
+    pip install -r requirements.txt
 
-        mkdir CARLA_PROJECT/ros2_bridge_ws
-    create workspace folder for our project software
+Create the root layout:
 
-        mkdir CARLA_PROJECT/carla_ros2_ws
-    
-    Download the binary installation file from the CARLA official GitHub page and extract it to your CARLA_PROJECT folder.
+    mkdir -p ~/CARLA/CARLA_PROJECT_MIGRATE
+    cd ~/CARLA/CARLA_PROJECT_MIGRATE
+    mkdir ros2_bridge_ws carla_ros2_ws
 
-        cd CARLA_PROJECT
-        wget wget https://carla-releases.s3.us-east-005.backblazeb2.com/Linux/CARLA_0.9.15.tar.gz
-        mkdir  CARLA_0.9.15 
-        tar -xzvf CARLA_0.9.15.tar.gz -C CARLA_0.9.15
-   
-    
-6.  **CARLA ROS2 bridge** installed.
+**CARLA 0.9.16 simulator** — download and extract:
 
-    Follow the link for CARLA ROS2 bridge installation: [https://github.com/ttgamage/carla-ros-bridge](https://github.com/ttgamage/carla-ros-bridge)
-    Open a new terminal and clone the repository
+    wget https://carla-releases.s3.us-east-005.backblazeb2.com/Linux/CARLA_0.9.16.tar.gz
+    mkdir CARLA_0.9.16
+    tar -xzvf CARLA_0.9.16.tar.gz -C CARLA_0.9.16
 
-           mkdir -p ~/CARLA_PROJECT/ros2_bridge_ws/ros-bridge && cd ~/CARLA_PROJECT/ros2_bridge_ws/ros-bridge
-           git clone --recurse-submodules https://github.com/ttgamage/carla-ros-bridge.git
-           mv carla-ros-bridge src
-    Set up ROS environment and install dependencies.
+**CARLA ROS 2 bridge** — clone the release tag `v0.9.16` (NOT `main`, and don't use their
+Docker images — those default to ROS 2 Jazzy):
 
-           conda deactivate
-           source /opt/ros/humble/setup.bash
-           sudo rosdep init
-           sudo rosdep update
-           rosdep install --from-paths src --ignore-src -r
-    Build the ROS bridge workspace using colcon.
-  
-           colcon build --symlink-install
-8.  Install this repository to your **WORKING DIRECTORY**:
-   
-    Open a new terminal and navigate to 'CARLA_PROJECT/carla_ros2_ws' folder
-    ```bash
+    mkdir -p ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge
+    cd ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge
+    git clone --recurse-submodules --branch v0.9.16 https://github.com/ika-rwth-aachen/carla-ros-bridge.git
+    mv carla-ros-bridge src
+
+Two one-line fixes are required on top of the tag (already applied in this workspace,
+see `git log` in the bridge repo):
+1. `carla_ros_bridge/src/carla_ros_bridge/camera.py`: `numpy.bool` → `numpy.bool_`
+   (upstream commit `600529d`; without it the DVS camera crashes on numpy ≥ 1.24)
+2. `carla_ros_bridge/src/carla_ros_bridge/bridge.py`: suffix-match the town name
+   (`if not carla_world.get_map().name.endswith(parameters["town"]):`) so the map
+   isn't pointlessly reloaded on every launch
+
+Build (plain Humble environment, no conda):
+
     conda deactivate
     source /opt/ros/humble/setup.bash
-    cd CARLA_PROJECT/carla_ros2_ws
-    mkdir src
-    cd src
+    cd ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge
+    rosdep install --from-paths src --ignore-src -r
+    colcon build --symlink-install
+
+**This repository**:
+
+    source /opt/ros/humble/setup.bash
+    source ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
+    cd ~/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws
+    mkdir -p src && cd src
     git clone git@github.com:asujaykk/Self-Driving-Car-CARLA-ROS2.git
-    
-    ```
-    Build the package and source it:
+    cd ..
+    colcon build --symlink-install
 
-    ```bash
-    cd $HOME/CARLA_PROJECT/carla_ros2_ws
-    colcon build
-    source install/setup.bash
-    ```
+Convenience env script (`~/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh`) sources everything:
 
+    source /opt/ros/$ROS_DISTRO/setup.zsh
+    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.zsh
+    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
+    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.zsh
 
+## How to run
 
-## 🚦 PHASE-1: A SIMPLE ROUTE FOLLOWING VEHICLE (WAYPOINT FOLLOWER)
-1.  In this phase, the **basic objective of a self-driving car will be implemented**.
-2.  The basic objective is to **drive a car from a starting point to a destination point**.
-3.  Here, we are **not bothering about collisions, traffic rules, or complex maneuvers**.
+**Terminal 1 — CARLA server** (always `-prefernvidia`, otherwise it silently software-renders):
 
-### 🕹️ Step-by-step operation to do it with CARLA, ROS2, CARLA ROS2 bridge
-1.  Start **CARLA server** and source  CARLA ROS2 bridge. 
-2.  **Spawn a vehicle**.
-3.  Use a **route planner** to find the best route from the vehicle's location to the destination point.
-4.  Use a **controller** to control the vehicle to follow the route.
-5.  Use **Navigation HMI** to select the destination location on the map.
+    bash ~/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16/CarlaUE4.sh -prefernvidia
+    # headless: add -RenderOffScreen -quality-level=Low -nosound
 
-Please follow procedure mentioned in [PHASE-1_readme.MD](https://github.com/asujaykk/Self-Driving-Car-CARLA-ROS2/blob/main/PHASE-1_readme.MD)
+**Terminal 2 — full stack** (bridge, ego + NPCs, planner, controller, collision monitor):
 
-### Video tutorial
-https://youtu.be/jFORY41LDHo?si=h1kVquHgi4Zu2OJq
+    source ~/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh
+    ros2 launch task_launch master_launch.py
 
+Wait for `All objects spawned.` Two windows open automatically: the AEB **detection view**
+and **CARLA ROS manual control**.
 
-## 🚦 PHASE-2: Add collision avoidance feature to the EGO VEHICLE.
-1.  The waypoint following vehicle in phase-1 do not avoid collisions and traffic rules.
-2.  In Phase-2 we will add **collision avoidance control to the vehicle**.
+**Terminal 3 — RViz** (set driving goals):
 
-### 🕹️ Step-by-step operation to do it with CARLA, ROS2, CARLA ROS2 bridge
-1.  Start **CARLA server** and source  CARLA ROS2 bridge. 
-2.  **Spawn a vehicle**.
-3.  Use a **route planner** to find the best route from the vehicle's location to the destination point.
-4.  Use a **controller** to control the vehicle to follow the route.
-5.  Use **Navigation HMI** to select the destination location on the map.
-6.  use **collision monitor** module to monitor frontal collision and control the vehicle to avoid it.
+    source /opt/ros/humble/setup.zsh
+    rviz2 -d ~/CARLA/CARLA_PROJECT_MIGRATE/carla_selfdrive.rviz
 
-Please follow procedure mentioned in [PHASE-2_readme.MD](https://github.com/asujaykk/Self-Driving-Car-CARLA-ROS2/blob/main/PHASE-2_readme%20.MD)
+Click **2D Goal Pose** in the toolbar, then click-drag anywhere on the green road network.
+The red line is the planned route; the car drives it and the collision monitor handles
+braking behind traffic.
 
-### Video tutorial
-https://youtu.be/HqB76WQdf8g
+### Manual control
 
+Click the **CARLA ROS manual control** window, press **`B`** to take over, drive with
+**arrows/WASD**, press **`B`** again to hand control back to the autonomous stack.
+
+### NPC traffic
+
+Traffic starts **automatically** with `master_launch.py`: the 5 NPC cars nearest the ego
+drive by themselves (CARLA Traffic Manager). Control it with an env variable:
+
+    TRAFFIC_LIMIT=8  ros2 launch task_launch master_launch.py   # more cars driving (0 = all)
+    TRAFFIC_LIMIT=off ros2 launch task_launch master_launch.py  # everyone stays parked
+
+(`scripts/traffic_autopilot.py` can still be run standalone, e.g. with the per-node startup.)
+
+### Dataset recorder (YOLOPX)
+
+    source ~/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh
+    ros2 run collision_avoidance_system dataset_recorder
+
+Press **`r`** to start/stop recording. Output (flat, split train/val yourself later),
+default `~/CARLA/CARLA_PROJECT_MIGRATE/yolopx_dataset/` (override with `DATASET_ROOT`):
+
+    images/<id>.jpg               1280x720 RGB (KITTI camera mount: 1.65 m height)
+    det_annotations/<id>.json     BDD/YOLOP format, boxes projected from CARLA 3D bounding
+                                  boxes and tightened to segmentation pixels
+    da_seg_annotations/<id>.png   drivable area mask (0/255)
+    ll_seg_annotations/<id>.png   lane line mask (0/255)
+    seg_images/<id>.png           CityScapes-colored segmentation frame
+    depth_images/<id>.png         depth visualization (0-80 m grayscale)
+
+## Notes
+
+- Default town is Town01 (override: `CARLA_TOWN=Town02 ros2 launch ...`).
+- Detailed per-node startup (instead of `master_launch.py`): see [MANUAL_LAUNCH.md](MANUAL_LAUNCH.md).
