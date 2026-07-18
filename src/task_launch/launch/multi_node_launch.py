@@ -8,6 +8,9 @@ def generate_launch_description():
             executable='local_planner',
             name='local_planner',
             namespace='SELF_DRIVE_stack',
+            # ika-rwth-aachen bridge defaults role_name to 'ego_vehicle';
+            # this project's vehicle is spawned as 'hero'
+            parameters=[{'role_name': 'hero'}],
             output='screen'
         ),
         Node(

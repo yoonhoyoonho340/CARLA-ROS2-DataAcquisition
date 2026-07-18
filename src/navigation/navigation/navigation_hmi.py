@@ -24,7 +24,9 @@ class CarlaMapPublisher(Node):
         self.waypoints = self.map.generate_waypoints(0.7)
 
         self.publisher_ = self.create_publisher(MarkerArray, 'carla_road_network', 10)
-        self.goal_pose_publisher = self.create_publisher(PoseStamped, "/carla/hero/goal_pose", 10)
+        # ika-rwth-aachen/carla-ros-bridge v0.9.16 waypoint publisher subscribes to
+        # /carla/<role>/goal (the old ttgamage fork used /carla/<role>/goal_pose)
+        self.goal_pose_publisher = self.create_publisher(PoseStamped, "/carla/hero/goal", 10)
         
         qos_profile = QoSProfile(depth=10,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         
@@ -81,6 +83,17 @@ class CarlaMapPublisher(Node):
         return marker
 
     def timer_callback(self):
+        try:
+            world_map = self.client.get_world().get_map()
+            if world_map.name != self.map.name:
+                # the bridge may switch towns after this node connected —
+                # regenerate the road network for the new map
+                self.map = world_map
+                self.waypoints = self.map.generate_waypoints(0.7)
+                self.markers = self.create_markers(self.waypoints)
+                self.get_logger().info(f"map changed to {self.map.name}, road network regenerated")
+        except RuntimeError:
+            return  # server busy (map loading), retry next tick
         self.publisher_.publish(self.markers)
 
 def carla_marker_to_ros_marker(waypoint, idx):
@@ -93,9 +106,9 @@ def carla_marker_to_ros_marker(waypoint, idx):
     marker.id = idx
     marker.type = Marker.SPHERE
     marker.action = Marker.ADD
-    marker.scale.x = 0.3
-    marker.scale.y = 0.3
-    marker.scale.z = 0.3
+    marker.scale.x = 1.0
+    marker.scale.y = 1.0
+    marker.scale.z = 0.2
     marker.color.a = 1.0
     marker.color.r = 0.0
     marker.color.g = 1.0
