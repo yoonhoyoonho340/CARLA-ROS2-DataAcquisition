@@ -18,13 +18,13 @@ three-terminal flow is enough.
 7.  Use **CARLA PYTHONAPI example** scripts to launch another vehicle in the simulator and test the behavior of ego vehicle.   
 
 ### Clone this repository to your 'CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src' folder:
-Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src` folder, then remove **Self-Driving-Car-CARLA-ROS2** folder and freshly clone it:
+Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src` folder, then remove **CARLA-ROS2-DataAcquisition** folder and freshly clone it:
     
 
     conda deactivate
     source /opt/ros/humble/setup.bash
     cd $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src
-    rm -rf Self-Driving-Car-CARLA-ROS2
+    rm -rf CARLA-ROS2-DataAcquisition
     git clone https://github.com/asujaykk/Self-Driving-Car-CARLA-ROS2.git
 
 
@@ -58,7 +58,7 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
     source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.bash
-    ros2 launch carla_ros_bridge carla_ros_bridge_with_example_ego_vehicle.launch.py objects_definition_file:=$HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2/car_definition_file.json role_name:=hero
+    ros2 launch carla_ros_bridge carla_ros_bridge_with_example_ego_vehicle.launch.py objects_definition_file:=$HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/car_definition_file.json role_name:=hero
     ```
 
     Note: with the ika-rwth-aachen bridge (v0.9.16) the default role name is `ego_vehicle`,
@@ -161,7 +161,7 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
 The NPC cars from `car_definition_file.json` are already in the world — make them drive:
 
     source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh
-    python3 $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2/scripts/traffic_autopilot.py --limit 5
+    python3 $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/scripts/traffic_autopilot.py --limit 5
 
 The ego vehicle will slow down and brake behind them (watch the detection view window).
 You can also cut in front of the ego yourself: click the **CARLA ROS manual control**

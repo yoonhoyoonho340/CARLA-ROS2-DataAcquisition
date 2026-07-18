@@ -1,4 +1,4 @@
-# 🚗 Self-Driving-Car-CARLA-ROS2
+# 🚗 CARLA-ROS2-DataAcquisition
 
 A self-driving car stack on **CARLA 0.9.16** + **ROS 2 Humble**: waypoint navigation with
 collision avoidance (AEB), goal selection from RViz, keyboard manual control, NPC traffic,
@@ -37,7 +37,7 @@ Everything lives under one root — after installation you should have exactly t
     │       ├── build/  install/  log/
     └── carla_ros2_ws/                    this project's workspace
         ├── build/  install/  log/
-        └── src/Self-Driving-Car-CARLA-ROS2/
+        └── src/CARLA-ROS2-DataAcquisition/
             ├── README.md                 you are here
             ├── MANUAL_LAUNCH.md          per-node startup (alternative to master_launch)
             ├── carla_selfdrive.rviz      RViz config used below
@@ -104,7 +104,7 @@ Build (plain Humble environment, no conda):
     source ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
     cd ~/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws
     mkdir -p src && cd src
-    git clone git@github.com:asujaykk/Self-Driving-Car-CARLA-ROS2.git
+    git clone https://github.com/SywlAchmd/CARLA-ROS2-DataAcquisition.git
     cd ..
     colcon build --symlink-install
 
@@ -134,7 +134,7 @@ and **CARLA ROS manual control**.
 **Terminal 3 — RViz** (set driving goals):
 
     source /opt/ros/humble/setup.zsh
-    rviz2 -d ~/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2/carla_selfdrive.rviz
+    rviz2 -d ~/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/carla_selfdrive.rviz
 
 Click **2D Goal Pose** in the toolbar, then click-drag anywhere on the green road network.
 The red line is the planned route; the car drives it and the collision monitor handles

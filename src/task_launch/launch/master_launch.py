@@ -22,7 +22,7 @@ def generate_launch_description():
     fallback_repo = os.path.join(
         os.environ.get("CARLA_PROJECT_ROOT",
                        os.path.join(home_dir, "CARLA", "CARLA_PROJECT_MIGRATE")),
-        "carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2")
+        "carla_ros2_ws/src/CARLA-ROS2-DataAcquisition")
     repo_root = detected_repo if os.path.exists(
         os.path.join(detected_repo, "car_definition_file.json")) else fallback_repo
 
