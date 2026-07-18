@@ -17,20 +17,20 @@ three-terminal flow is enough.
 6.  Use **Navigation HMI** to select the destination location on the map.
 7.  Use **CARLA PYTHONAPI example** scripts to launch another vehicle in the simulator and test the behavior of ego vehicle.   
 
-### Clone this repository to your 'CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src' folder:
-Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src` folder, then remove **CARLA-ROS2-DataAcquisition** folder and freshly clone it:
+### Clone this repository to your '$CARLA_PROJECT_ROOT/carla_ros2_ws/src' folder:
+Open a new terminal and navigate to `$CARLA_PROJECT_ROOT/carla_ros2_ws/src` folder, then remove **CARLA-ROS2-DataAcquisition** folder and freshly clone it:
     
 
     conda deactivate
     source /opt/ros/humble/setup.bash
-    cd $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src
+    cd $CARLA_PROJECT_ROOT/carla_ros2_ws/src
     rm -rf CARLA-ROS2-DataAcquisition
     git clone https://github.com/asujaykk/Self-Driving-Car-CARLA-ROS2.git
 
 
  Build the package and source it:
 
-    cd $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws
+    cd $CARLA_PROJECT_ROOT/carla_ros2_ws
     rm -rf build
     rm -rf install
     rm -rf log
@@ -43,7 +43,7 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     Open a new terminal (terminal 1) and run the following command to start the CARLA server:
 
     ```bash
-    bash $HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16/CarlaUE4.sh -prefernvidia
+    bash $CARLA_PROJECT_ROOT/CARLA_0.9.16/CarlaUE4.sh -prefernvidia
     ```
 
 
@@ -54,11 +54,11 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     ```bash
     conda deactivate
     source /opt/ros/humble/setup.bash
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
-    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.bash
+    export CARLA_ROOT=$CARLA_PROJECT_ROOT/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.bash
-    ros2 launch carla_ros_bridge carla_ros_bridge_with_example_ego_vehicle.launch.py objects_definition_file:=$HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/car_definition_file.json role_name:=hero
+    source $CARLA_PROJECT_ROOT/carla_ros2_ws/install/setup.bash
+    ros2 launch carla_ros_bridge carla_ros_bridge_with_example_ego_vehicle.launch.py objects_definition_file:=$CARLA_PROJECT_ROOT/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/car_definition_file.json role_name:=hero
     ```
 
     Note: with the ika-rwth-aachen bridge (v0.9.16) the default role name is `ego_vehicle`,
@@ -72,10 +72,10 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     ```bash
     conda deactivate
     source /opt/ros/humble/setup.bash
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
-    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.bash
+    export CARLA_ROOT=$CARLA_PROJECT_ROOT/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.bash
+    source $CARLA_PROJECT_ROOT/carla_ros2_ws/install/setup.bash
     ros2 launch carla_waypoint_publisher carla_waypoint_publisher.launch.py role_name:=hero
     ```
 
@@ -86,10 +86,10 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     ```bash
     conda deactivate
     source /opt/ros/humble/setup.bash
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
-    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.bash
+    export CARLA_ROOT=$CARLA_PROJECT_ROOT/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.bash
+    source $CARLA_PROJECT_ROOT/carla_ros2_ws/install/setup.bash
     ros2 run carla_ad_agent local_planner --ros-args -p role_name:=hero
     ```
 
@@ -100,10 +100,10 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     ```bash
     conda deactivate
     source /opt/ros/humble/setup.bash
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
-    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.bash
+    export CARLA_ROOT=$CARLA_PROJECT_ROOT/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.bash
+    source $CARLA_PROJECT_ROOT/carla_ros2_ws/install/setup.bash
     ros2 run collision_avoidance_system collision_monitor_control
     ```
 
@@ -115,10 +115,10 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     ```bash
     conda deactivate
     source /opt/ros/humble/setup.bash
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
-    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.bash
+    export CARLA_ROOT=$CARLA_PROJECT_ROOT/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.bash
+    source $CARLA_PROJECT_ROOT/carla_ros2_ws/install/setup.bash
     ```
 
 2.  **Run the navigation node** with the following command (disable publishing the speed command):
@@ -135,10 +135,10 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
     ```bash
     conda deactivate
     source /opt/ros/humble/setup.bash
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
-    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.bash
+    export CARLA_ROOT=$CARLA_PROJECT_ROOT/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.bash
+    source $CARLA_PROJECT_ROOT/carla_ros2_ws/install/setup.bash
     ros2 launch task_launch master_launch.py
     ```
 
@@ -160,8 +160,8 @@ Open a new terminal and navigate to `CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/s
 
 The NPC cars from `car_definition_file.json` are already in the world — make them drive:
 
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh
-    python3 $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/scripts/traffic_autopilot.py --limit 5
+    source $CARLA_PROJECT_ROOT/carla_env.zsh
+    python3 $CARLA_PROJECT_ROOT/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/scripts/traffic_autopilot.py --limit 5
 
 The ego vehicle will slow down and brake behind them (watch the detection view window).
 You can also cut in front of the ego yourself: click the **CARLA ROS manual control**

@@ -25,9 +25,11 @@ migrated from CARLA 0.9.15 to 0.9.16 with the ROS bridge switched to the
 
 ## Folder structure
 
-Everything lives under one root — after installation you should have exactly this:
+Everything lives under one root folder. The location is up to you, just put it
+in the CARLA_PROJECT_ROOT variable used by all commands below. After
+installation it looks like this:
 
-    ~/CARLA/CARLA_PROJECT_MIGRATE/
+    $CARLA_PROJECT_ROOT/
     ├── CARLA_0.9.16/                     CARLA simulator binary
     ├── carla_env.zsh                     env script — source this in every terminal
     ├── yolopx_dataset/                   recorder output (created on first recording)
@@ -62,10 +64,11 @@ Base Python packages:
     sudo apt install python3-pip
     pip install -r requirements.txt
 
-Create the root layout:
+Pick the project root (any path works) and create the layout:
 
-    mkdir -p ~/CARLA/CARLA_PROJECT_MIGRATE
-    cd ~/CARLA/CARLA_PROJECT_MIGRATE
+    export CARLA_PROJECT_ROOT=~/carla_project    # change to wherever you want
+    mkdir -p $CARLA_PROJECT_ROOT
+    cd $CARLA_PROJECT_ROOT
     mkdir ros2_bridge_ws carla_ros2_ws
 
 **CARLA 0.9.16 simulator** — download and extract:
@@ -77,8 +80,8 @@ Create the root layout:
 **CARLA ROS 2 bridge** — clone the release tag `v0.9.16` (NOT `main`, and don't use their
 Docker images — those default to ROS 2 Jazzy):
 
-    mkdir -p ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge
-    cd ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge
+    mkdir -p $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge
+    cd $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge
     git clone --recurse-submodules --branch v0.9.16 https://github.com/ika-rwth-aachen/carla-ros-bridge.git
     mv carla-ros-bridge src
 
@@ -94,38 +97,43 @@ Build (plain Humble environment, no conda):
 
     conda deactivate
     source /opt/ros/humble/setup.bash
-    cd ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge
+    cd $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge
     rosdep install --from-paths src --ignore-src -r
     colcon build --symlink-install
 
 **This repository**:
 
     source /opt/ros/humble/setup.bash
-    source ~/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.bash
-    cd ~/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.bash
+    cd $CARLA_PROJECT_ROOT/carla_ros2_ws
     mkdir -p src && cd src
     git clone https://github.com/SywlAchmd/CARLA-ROS2-DataAcquisition.git
     cd ..
     colcon build --symlink-install
 
-Convenience env script (`~/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh`) sources everything:
+Convenience env script (`$CARLA_PROJECT_ROOT/carla_env.zsh`) sources everything:
 
+    export CARLA_PROJECT_ROOT=~/carla_project    # same path you chose above
     source /opt/ros/$ROS_DISTRO/setup.zsh
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/ros2_bridge_ws/ros-bridge/install/setup.zsh
-    export CARLA_ROOT=$HOME/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16
+    source $CARLA_PROJECT_ROOT/ros2_bridge_ws/ros-bridge/install/setup.zsh
+    export CARLA_ROOT=$CARLA_PROJECT_ROOT/CARLA_0.9.16
     export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
-    source $HOME/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/install/setup.zsh
+    source $CARLA_PROJECT_ROOT/carla_ros2_ws/install/setup.zsh
 
 ## How to run
 
+Every new terminal needs to know where your project root is, so either run
+`export CARLA_PROJECT_ROOT=~/carla_project` first (your chosen path) or put that
+line in your `~/.zshrc` / `~/.bashrc` once and forget about it.
+
 **Terminal 1 — CARLA server** (always `-prefernvidia`, otherwise it silently software-renders):
 
-    bash ~/CARLA/CARLA_PROJECT_MIGRATE/CARLA_0.9.16/CarlaUE4.sh -prefernvidia
+    bash $CARLA_PROJECT_ROOT/CARLA_0.9.16/CarlaUE4.sh -prefernvidia
     # headless: add -RenderOffScreen -quality-level=Low -nosound
 
 **Terminal 2 — full stack** (bridge, ego + NPCs, planner, controller, collision monitor):
 
-    source ~/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh
+    source $CARLA_PROJECT_ROOT/carla_env.zsh
     ros2 launch task_launch master_launch.py
 
 Wait for `All objects spawned.` Two windows open automatically: the AEB **detection view**
@@ -134,7 +142,7 @@ and **CARLA ROS manual control**.
 **Terminal 3 — RViz** (set driving goals):
 
     source /opt/ros/humble/setup.zsh
-    rviz2 -d ~/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/carla_selfdrive.rviz
+    rviz2 -d $CARLA_PROJECT_ROOT/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/carla_selfdrive.rviz
 
 Click **2D Goal Pose** in the toolbar, then click-drag anywhere on the green road network.
 The red line is the planned route; the car drives it and the collision monitor handles
@@ -157,11 +165,11 @@ drive by themselves (CARLA Traffic Manager). Control it with an env variable:
 
 ### Dataset recorder (YOLOPX)
 
-    source ~/CARLA/CARLA_PROJECT_MIGRATE/carla_env.zsh
+    source $CARLA_PROJECT_ROOT/carla_env.zsh
     ros2 run collision_avoidance_system dataset_recorder
 
 Press **`r`** to start/stop recording. Output (flat, split train/val yourself later),
-default `~/CARLA/CARLA_PROJECT_MIGRATE/yolopx_dataset/` (override with `DATASET_ROOT`):
+default `$CARLA_PROJECT_ROOT/yolopx_dataset/` (override with `DATASET_ROOT`):
 
     images/<id>.jpg               1280x720 RGB (KITTI camera mount: 1.65 m height)
     det_annotations/<id>.json     BDD/YOLOP format, boxes projected from CARLA 3D bounding
