@@ -15,10 +15,8 @@ def generate_launch_description():
     # Get the HOME directory
     home_dir = os.environ["HOME"]
 
-    # Locate the repo automatically: with --symlink-install this launch file
-    # resolves back to the source tree (<repo>/src/task_launch/launch/...),
-    # so the repo works from any clone location. Fallbacks: CARLA_PROJECT_ROOT
-    # env, then the default CARLA_PROJECT_MIGRATE layout.
+    # find the repo from this file itself (works with --symlink-install),
+    # fall back to CARLA_PROJECT_ROOT if that fails
     detected_repo = os.path.dirname(os.path.dirname(os.path.dirname(
         os.path.dirname(os.path.realpath(__file__)))))
     fallback_repo = os.path.join(
@@ -33,9 +31,7 @@ def generate_launch_description():
     vehicle_def_file_path = os.path.join(repo_root, objects_file_name)
 
 
-    # role_name must be passed explicitly: the ika-rwth-aachen bridge defaults to
-    # 'ego_vehicle' while this project's car_definition_file.json spawns 'hero'
-    # (the old ttgamage bridge defaulted to 'hero')
+    # this bridge defaults to role 'ego_vehicle', our json uses 'hero'
     ego_vehicle_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
              os.path.join(rob_pkg_launch_dir,'carla_ros_bridge_with_example_ego_vehicle.launch.py')
@@ -43,8 +39,7 @@ def generate_launch_description():
         launch_arguments={
             'objects_definition_file': vehicle_def_file_path,
             'role_name': 'hero',
-            # short map name; the bridge suffix-matches it against the loaded map
-            # so an already-loaded town is never redundantly reloaded
+            # short town name, bridge suffix-matches so no useless reload
             'town': os.environ.get("CARLA_TOWN", "Town01"),
             'timeout': '120',
         }.items()
@@ -71,8 +66,7 @@ def generate_launch_description():
         control_navig_launch
     ]
 
-    # NPC traffic drives automatically; TRAFFIC_LIMIT=N nearest cars (default 5,
-    # 0 = all), TRAFFIC_LIMIT=off disables
+    # npc traffic, TRAFFIC_LIMIT=N cars (0 = all, off = disabled)
     traffic_limit = os.environ.get("TRAFFIC_LIMIT", "5")
     if traffic_limit != "off":
         actions.append(ExecuteProcess(

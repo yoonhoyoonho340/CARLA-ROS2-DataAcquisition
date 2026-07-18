@@ -150,7 +150,7 @@ class SarroundMonitor():
 
 
    def draw_label(self,img,text,pos,scale=0.8):
-       # white text with black stroke, readable on any background
+       #white text with black outline
        cv2.putText(img, text, pos, cv2.FONT_HERSHEY_SIMPLEX, scale, (0,0,0), 5, cv2.LINE_AA)
        cv2.putText(img, text, pos, cv2.FONT_HERSHEY_SIMPLEX, scale, (255,255,255), 2, cv2.LINE_AA)
        return img

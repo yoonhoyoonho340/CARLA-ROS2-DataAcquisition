@@ -86,14 +86,13 @@ class CarlaMapPublisher(Node):
         try:
             world_map = self.client.get_world().get_map()
             if world_map.name != self.map.name:
-                # the bridge may switch towns after this node connected —
-                # regenerate the road network for the new map
+                # town can change after we connected, rebuild the markers
                 self.map = world_map
                 self.waypoints = self.map.generate_waypoints(0.7)
                 self.markers = self.create_markers(self.waypoints)
                 self.get_logger().info(f"map changed to {self.map.name}, road network regenerated")
         except RuntimeError:
-            return  # server busy (map loading), retry next tick
+            return  # server busy loading a map
         self.publisher_.publish(self.markers)
 
 def carla_marker_to_ros_marker(waypoint, idx):

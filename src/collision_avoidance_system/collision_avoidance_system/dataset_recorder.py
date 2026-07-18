@@ -1,24 +1,12 @@
 #!/usr/bin/env python3
-"""YOLOPX dataset recorder.
+"""Records training data for YOLOPX while driving.
 
-Press 'r' in this terminal to start/stop recording (or publish:
-  ros2 topic pub --once /dataset_recorder/record std_msgs/msg/Bool "{data: true}")
-
-For every synchronized frame of the recording cameras it writes:
-  <root>/images/<id>.jpg                 RGB camera frame (1280x720)
-  <root>/det_annotations/<id>.json       BDD/YOLOP-style 2D boxes (category + box2d)
-  <root>/da_seg_annotations/<id>.png     drivable area mask (0/255)
-  <root>/ll_seg_annotations/<id>.png     lane line mask (0/255)
-  <root>/seg_images/<id>.png             CityScapes-colored segmentation frame
-  <root>/depth_images/<id>.png           depth visualization (0-80 m -> 0-255 grayscale)
-
-Detection boxes are projected from the CARLA 3D bounding boxes of vehicles and
-walkers using the camera projection matrix, following
-https://carla.readthedocs.io/en/latest/tuto_G_bounding_boxes/
-A visibility check against the segmentation image drops fully occluded actors.
-
-Dataset root: $DATASET_ROOT or ~/CARLA/CARLA_PROJECT_MIGRATE/yolopx_dataset
-No train/val split — split the flat folders yourself later.
+Press 'r' to start/stop recording. Every frame gets saved with the same id
+in images, det_annotations, da_seg_annotations, ll_seg_annotations,
+seg_images and depth_images. The 2d boxes come from projecting the carla
+3d bounding boxes into the camera (see the bounding box tutorial in the
+carla docs) and then cropping them to the segmentation pixels.
+Output goes to $DATASET_ROOT, no train/val split here.
 """
 import json
 import os
@@ -39,21 +27,20 @@ from rclpy.node import Node
 from sensor_msgs.msg import Image
 from std_msgs.msg import Bool
 
-# CityScapes palette colors (RGB) as published by the carla_ros_bridge
-DA_COLORS = [(128, 64, 128), (157, 234, 50)]          # road + road line = drivable surface
-LL_COLOR = (157, 234, 50)                             # road line
-# seg colors used for the visibility check per category
+# cityscapes colors used by the carla segmentation camera (rgb order)
+DA_COLORS = [(128, 64, 128), (157, 234, 50)]  # road + road line
+LL_COLOR = (157, 234, 50)
 CATEGORY_COLORS = {
     "car": [(0, 0, 142)],
     "truck": [(0, 0, 70)],
     "bus": [(0, 60, 100)],
-    "motor": [(0, 0, 230), (255, 0, 0)],              # motorcycle (+rider pixels)
+    "motor": [(0, 0, 230), (255, 0, 0)],  # motorcycle + rider
     "bike": [(119, 11, 32), (255, 0, 0)],
     "person": [(220, 20, 60)],
 }
-MAX_DETECT_DIST = 60.0   # m
-MIN_BOX_SIZE = 8         # px, either side
-MIN_VISIBLE_PX = 20      # seg pixels of the class inside the box, else considered occluded
+MAX_DETECT_DIST = 60.0
+MIN_BOX_SIZE = 8
+MIN_VISIBLE_PX = 20  # below this the object is considered occluded
 
 
 class DatasetRecorder(Node):
@@ -65,8 +52,7 @@ class DatasetRecorder(Node):
         self.count = 0
         self.session = time.strftime('%Y%m%d_%H%M%S')
 
-        # DATASET_ROOT env wins; otherwise the dataset lands next to the repo's
-        # project root (CARLA_PROJECT_ROOT env or the default migrate layout)
+        # DATASET_ROOT overrides, otherwise save next to the project
         project_root = os.environ.get(
             'CARLA_PROJECT_ROOT',
             os.path.join(os.environ['HOME'], 'CARLA/CARLA_PROJECT_MIGRATE'))
@@ -76,12 +62,12 @@ class DatasetRecorder(Node):
                     'seg_images', 'depth_images'):
             os.makedirs(os.path.join(self.root, sub), exist_ok=True)
 
-        # direct CARLA connection for actor bounding boxes (tuto_G_bounding_boxes)
+        # direct carla connection to read the actor bounding boxes
         self.client = carla.Client(os.environ.get('CARLA_HOST', 'localhost'),
                                    int(os.environ.get('CARLA_PORT', '2000')))
         self.client.set_timeout(10.0)
         self.world = self.client.get_world()
-        self.camera = None      # resolved lazily once the stack has spawned
+        self.camera = None  # found after the stack spawned
         self.K = None
 
         rgb_sub = Subscriber(self, Image, '/carla/hero/kitti_rgb/image')
@@ -96,8 +82,6 @@ class DatasetRecorder(Node):
         threading.Thread(target=self.key_loop, daemon=True).start()
         self.get_logger().info(f"dataset root: {self.root}")
         self.get_logger().info("press 'r' to start/stop recording")
-
-    # ---------------- recording toggle ----------------
 
     def record_callback(self, msg):
         self.set_recording(msg.data)
@@ -126,8 +110,6 @@ class DatasetRecorder(Node):
         finally:
             termios.tcsetattr(fd, termios.TCSADRAIN, old)
 
-    # ---------------- bounding boxes (carla tutorial method) ----------------
-
     def find_camera(self):
         for a in self.world.get_actors().filter('sensor.camera.rgb'):
             if a.attributes.get('role_name') == 'kitti_rgb':
@@ -152,7 +134,7 @@ class DatasetRecorder(Node):
                                                               ('car', 'truck', 'bus') else 'car')
 
     def project_boxes(self, seg, width, height):
-        """2D boxes for vehicles/walkers in view, per the CARLA bounding-box tutorial."""
+        """project 3d bounding boxes of nearby vehicles/walkers to 2d."""
         if self.camera is None or not self.camera.is_alive:
             self.camera = self.find_camera()
             if self.camera is None:
@@ -177,14 +159,14 @@ class DatasetRecorder(Node):
             ray = loc - cam_loc
             if loc.distance(cam_loc) > MAX_DETECT_DIST:
                 continue
-            if fwd.dot(ray) < 1.0:      # behind or beside the camera
+            if fwd.dot(ray) < 1.0:  # behind the camera
                 continue
 
             xs, ys = [], []
             for vert in actor.bounding_box.get_world_vertices(actor.get_transform()):
                 p = np.array([vert.x, vert.y, vert.z, 1.0])
                 p_cam = np.dot(w2c, p)
-                # UE4 -> standard camera axes: (x, y, z) -> (y, -z, x)
+                # ue4 axes to camera axes: (x,y,z) -> (y,-z,x)
                 depth = p_cam[0]
                 if depth < 0.1:
                     continue
@@ -200,7 +182,7 @@ class DatasetRecorder(Node):
                 continue
 
             category = self.category_of(actor)
-            # visibility check: the box must actually contain pixels of this class
+            # skip objects that are fully hidden behind something
             region = seg[int(y1):int(y2) + 1, int(x1):int(x2) + 1]
             mask = np.zeros(region.shape[:2], dtype=bool)
             for color in CATEGORY_COLORS.get(category, []):
@@ -209,8 +191,8 @@ class DatasetRecorder(Node):
             if int(np.count_nonzero(mask)) < MIN_VISIBLE_PX:
                 continue
 
-            # the projected 3D box is loose at oblique view angles — tighten it
-            # to the actual class pixels inside the projected region
+            # projected box is loose when the car is seen at an angle,
+            # crop it to the actual class pixels
             rows, cols = np.nonzero(mask)
             tx1 = x1 + float(cols.min()); tx2 = x1 + float(cols.max())
             ty1 = y1 + float(rows.min()); ty2 = y1 + float(rows.max())
@@ -225,8 +207,6 @@ class DatasetRecorder(Node):
             })
             obj_id += 1
         return objects
-
-    # ---------------- frame pipeline ----------------
 
     def color_mask(self, seg, rgb_color):
         b, g, r = rgb_color[2], rgb_color[1], rgb_color[0]

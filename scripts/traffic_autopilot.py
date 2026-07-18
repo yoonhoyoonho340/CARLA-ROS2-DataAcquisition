@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""Enable CARLA Traffic Manager autopilot for every vehicle except the ego (role 'hero').
+"""Turns on autopilot for the npc vehicles (everything except the hero).
 
-Keep this script RUNNING while you want the NPC traffic to drive — the Traffic
-Manager lives inside this client connection, so exiting the script (Ctrl-C)
-stops the traffic. On exit, autopilot is disabled again.
-
-Usage:
-    python3 traffic_autopilot.py [--host localhost] [--port 2000] [--speed-diff 40]
+Keep it running, the traffic manager lives inside this process.
+Ctrl-C stops the traffic and parks the cars again.
 """
 import argparse
 import time
@@ -20,10 +16,9 @@ def main():
     ap.add_argument('--port', type=int, default=2000)
     ap.add_argument('--tm-port', type=int, default=8000)
     ap.add_argument('--speed-diff', type=float, default=40.0,
-                    help='percentage below speed limit NPCs drive (higher = slower traffic)')
+                    help='how far below the speed limit the npcs drive')
     ap.add_argument('--limit', type=int, default=10,
-                    help='max NPCs to activate, nearest to the ego first (0 = all; '
-                         'keep this low on small GPUs — waking many vehicles at once can crash the server)')
+                    help='how many npcs to activate, nearest first (0 = all)')
     args = ap.parse_args()
 
     client = carla.Client(args.host, args.port)
@@ -31,20 +26,19 @@ def main():
     world = client.get_world()
 
     tm = client.get_trafficmanager(args.tm_port)
-    # the ros-bridge owns the world tick; a synchronous TM would only step when
-    # ticked by ITS OWN client, so the NPCs would freeze — run the TM async
+    # tm must be async here, the bridge owns the world tick and a sync tm
+    # would never step (npcs just freeze)
     tm.set_synchronous_mode(False)
     tm.set_global_distance_to_leading_vehicle(3.0)
     tm.global_percentage_speed_difference(args.speed_diff)
 
-    # in synchronous mode the actor list is empty until a world snapshot arrives;
-    # on a cold start (launched with master_launch) the bridge may still be
-    # loading the town — wait up to 4 minutes for the spawn
+    # actor list is empty until the world ticks, and on a cold start the
+    # bridge can still be loading the town, so wait for the spawn
     vehicles = []
     for _ in range(240):
         vehicles = list(world.get_actors().filter('vehicle.*'))
         if vehicles:
-            time.sleep(3.0)   # let the rest of the spawn batch appear
+            time.sleep(3.0)  # wait for the rest of the spawn
             vehicles = list(world.get_actors().filter('vehicle.*'))
             break
         time.sleep(1.0)
@@ -56,7 +50,7 @@ def main():
         npcs = npcs[:args.limit]
     for v in npcs:
         v.set_autopilot(True, args.tm_port)
-        time.sleep(0.2)   # stagger wake-ups to avoid a load spike on the server
+        time.sleep(0.2)
     print(f"autopilot ON for {len(npcs)} NPC vehicles (ego 'hero' untouched) - Ctrl-C to stop", flush=True)
 
     try:
