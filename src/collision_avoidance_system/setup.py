@@ -20,7 +20,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'collision_monitor_control = collision_avoidance_system.collision_monitor_control:main'
+            'collision_monitor_control = collision_avoidance_system.collision_monitor_control:main',
+            'dataset_recorder = collision_avoidance_system.dataset_recorder:main'
         ],
     },
 )

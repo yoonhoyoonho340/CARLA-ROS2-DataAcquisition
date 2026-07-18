@@ -149,57 +149,36 @@ class SarroundMonitor():
         return danger_status,object_in_col_zone, img 
 
 
+   def draw_label(self,img,text,pos,scale=0.8):
+       # white text with black stroke, readable on any background
+       cv2.putText(img, text, pos, cv2.FONT_HERSHEY_SIMPLEX, scale, (0,0,0), 5, cv2.LINE_AA)
+       cv2.putText(img, text, pos, cv2.FONT_HERSHEY_SIMPLEX, scale, (255,255,255), 2, cv2.LINE_AA)
+       return img
+
    def Alert(self,is_danger,object_in_col_zone,imgrgb,spd):
        if imgrgb is not None:
           img=imgrgb
           img_h,img_w,_=img.shape
 
           pts = self.monitor_zone.reshape((-1, 1, 2))
-                   
-          img[10:150,10:300,:] = 255
-          
+
           isClosed = True
-          
-          # Blue color in BGR
+
           line_color = (0, 255, 0)
-           
-          # Line thickness of 2 px
           thickness = 2
-           
-          # Using cv2.polylines() method
-          # Draw a Blue polygon with
-          # thickness of 1 px
+
+          status = "Normal Driving"
           if object_in_col_zone:
-             # Blue color in BGR
              line_color = (0, 0, 255)
-             img = cv2.rectangle(img,(300,10) , (500,100), (0,100,250), -1)
-             img=cv2.putText(img,"AEB ALERT..", (325,40), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,0),1)
-             
-             img=cv2.putText(img,"SPEED: "+str(spd)+" km/h", (25,25), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255,0,0),1)
-             img=cv2.putText(img, "Collision alert..!!!", (25,65), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1)
-        
+             status = "Collision Alert..!"
+             if is_danger:
+                 status = "Auto Braking"
 
-             if is_danger :
-                 # Blue color in BGR
-                 line_color = (0, 0, 255)
-                 img = cv2.rectangle(img,(300,10) , (500,100), (0,50,250), -1)
-                 img=cv2.putText(img,"AEB ENGAGING..", (325,40), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,0),2)
-                 img=cv2.putText(img,"AUTO BRAKING..", (325,70), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,0),2)    
-                  
-                 img=cv2.putText(img, "Overriding vehicle control..", (25,105), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1)
-                 img=cv2.putText(img, "AEB engaging..",(25,125), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1) 
+          img = self.draw_label(img, "Speed: "+str(int(round(float(spd))))+"km/h", (25,40))
+          img = self.draw_label(img, status, (250,40))
 
-                 
-             
-          else:
-              img = cv2.rectangle(img,(300,10) , (500,100), (0,255,0), -1)
-              img=cv2.putText(img,"AEB MONITORING..", (325,40), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,0),1)
-              
-              img=cv2.putText(img,"SPEED: "+str(spd)+" km/h", (25,25), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255,0,0),1)
-              img=cv2.putText(img, "Driver controlling.. ", (25,65), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255,0,0),1)
-          
-          img = cv2.polylines(img, [pts],isClosed, line_color, thickness)  
-          
+          img = cv2.polylines(img, [pts],isClosed, line_color, thickness)
+
           cv2.imshow('detection',img)
           cv2.waitKey(1)
    

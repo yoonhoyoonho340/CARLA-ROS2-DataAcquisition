@@ -23,7 +23,7 @@ class CollisionMonitorControl(Node):
         self.img_seg = None
         self.img_dep = None
         self.spd = None
-        self.speed_limit = 60.00 # 60 km/h
+        self.speed_limit = 50.00 # km/h - batas kawasan perkotaan (PP 79/2013 / PM 111/2015)
         
         #create speed command publisher
         qos_profile = QoSProfile(depth=10,durability=DurabilityPolicy.TRANSIENT_LOCAL)
