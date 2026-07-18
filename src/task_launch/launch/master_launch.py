@@ -15,17 +15,22 @@ def generate_launch_description():
     # Get the HOME directory
     home_dir = os.environ["HOME"]
 
-    # Project root is overridable because install layouts differ between machines
-    # (default matches the CARLA_PROJECT_MIGRATE layout, override with CARLA_PROJECT_ROOT)
-    carla_project_root = os.environ.get(
-        "CARLA_PROJECT_ROOT",
-        os.path.join(home_dir, "CARLA", "CARLA_PROJECT_MIGRATE")
-    )
+    # Locate the repo automatically: with --symlink-install this launch file
+    # resolves back to the source tree (<repo>/src/task_launch/launch/...),
+    # so the repo works from any clone location. Fallbacks: CARLA_PROJECT_ROOT
+    # env, then the default CARLA_PROJECT_MIGRATE layout.
+    detected_repo = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.dirname(os.path.realpath(__file__)))))
+    fallback_repo = os.path.join(
+        os.environ.get("CARLA_PROJECT_ROOT",
+                       os.path.join(home_dir, "CARLA", "CARLA_PROJECT_MIGRATE")),
+        "carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2")
+    repo_root = detected_repo if os.path.exists(
+        os.path.join(detected_repo, "car_definition_file.json")) else fallback_repo
 
-    # Construct full path to your JSON file
     # CARLA_OBJECTS_FILE=car_definition_file_full.json spawns all 24 NPCs (needs >4GB VRAM)
     objects_file_name = os.environ.get("CARLA_OBJECTS_FILE", "car_definition_file.json")
-    vehicle_def_file_path = os.path.join(carla_project_root, "carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2", objects_file_name)
+    vehicle_def_file_path = os.path.join(repo_root, objects_file_name)
 
 
     # role_name must be passed explicitly: the ika-rwth-aachen bridge defaults to
@@ -72,8 +77,7 @@ def generate_launch_description():
     if traffic_limit != "off":
         actions.append(ExecuteProcess(
             cmd=['python3',
-                 os.path.join(carla_project_root,
-                              'carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2/scripts/traffic_autopilot.py'),
+                 os.path.join(repo_root, 'scripts/traffic_autopilot.py'),
                  '--limit', traffic_limit],
             output='screen'))
 

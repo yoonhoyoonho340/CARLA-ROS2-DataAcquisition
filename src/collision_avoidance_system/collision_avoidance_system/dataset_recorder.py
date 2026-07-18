@@ -65,9 +65,13 @@ class DatasetRecorder(Node):
         self.count = 0
         self.session = time.strftime('%Y%m%d_%H%M%S')
 
+        # DATASET_ROOT env wins; otherwise the dataset lands next to the repo's
+        # project root (CARLA_PROJECT_ROOT env or the default migrate layout)
+        project_root = os.environ.get(
+            'CARLA_PROJECT_ROOT',
+            os.path.join(os.environ['HOME'], 'CARLA/CARLA_PROJECT_MIGRATE'))
         self.root = os.environ.get(
-            'DATASET_ROOT',
-            os.path.join(os.environ['HOME'], 'CARLA/CARLA_PROJECT_MIGRATE/yolopx_dataset'))
+            'DATASET_ROOT', os.path.join(project_root, 'yolopx_dataset'))
         for sub in ('images', 'det_annotations', 'da_seg_annotations', 'll_seg_annotations',
                     'seg_images', 'depth_images'):
             os.makedirs(os.path.join(self.root, sub), exist_ok=True)

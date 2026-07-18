@@ -13,7 +13,7 @@ migrated from CARLA 0.9.15 to 0.9.16 with the ROS bridge switched to the
 | Component | What it does |
 |---|---|
 | `master_launch.py` | One command: CARLA bridge, ego (Dodge Charger 2020) + sensors + 8 NPC cars, route planner, controller, collision monitor, navigation HMI, manual-control window |
-| Collision monitor (AEB) | Camera-based (RGB + segmentation + depth): cruises up to 60 km/h, brakes behind obstacles, resumes when clear. Detection view window shows speed + status overlay |
+| Collision monitor (AEB) | Camera-based (RGB + segmentation + depth): cruises up to 50 km/h (Indonesian urban limit), brakes behind obstacles, resumes when clear. Detection view window shows speed + status overlay |
 | RViz config | Road network, vehicle boxes, planned route, front camera — set goals by clicking |
 | `scripts/traffic_autopilot.py` | Makes NPC cars drive (CARLA Traffic Manager) |
 | `dataset_recorder` | Press `r` → records YOLOPX training data from KITTI-mounted 720p cameras |
@@ -30,7 +30,6 @@ Everything lives under one root — after installation you should have exactly t
     ~/CARLA/CARLA_PROJECT_MIGRATE/
     ├── CARLA_0.9.16/                     CARLA simulator binary
     ├── carla_env.zsh                     env script — source this in every terminal
-    ├── carla_selfdrive.rviz              RViz config used below
     ├── yolopx_dataset/                   recorder output (created on first recording)
     ├── ros2_bridge_ws/
     │   └── ros-bridge/                   carla-ros-bridge workspace
@@ -41,6 +40,7 @@ Everything lives under one root — after installation you should have exactly t
         └── src/Self-Driving-Car-CARLA-ROS2/
             ├── README.md                 you are here
             ├── MANUAL_LAUNCH.md          per-node startup (alternative to master_launch)
+            ├── carla_selfdrive.rviz      RViz config used below
             ├── car_definition_file.json       DEFAULT: ego + sensors + 8 NPC cars
             ├── car_definition_file_full.json  ego + sensors + all 24 NPC cars
             ├── requirements.txt
@@ -134,7 +134,7 @@ and **CARLA ROS manual control**.
 **Terminal 3 — RViz** (set driving goals):
 
     source /opt/ros/humble/setup.zsh
-    rviz2 -d ~/CARLA/CARLA_PROJECT_MIGRATE/carla_selfdrive.rviz
+    rviz2 -d ~/CARLA/CARLA_PROJECT_MIGRATE/carla_ros2_ws/src/Self-Driving-Car-CARLA-ROS2/carla_selfdrive.rviz
 
 Click **2D Goal Pose** in the toolbar, then click-drag anywhere on the green road network.
 The red line is the planned route; the car drives it and the collision monitor handles
