@@ -55,7 +55,8 @@ sensor set — they differ only in how many NPC cars spawn with it:
 `car_definition_file.json` (default) has 8 NPCs at fixed spawn points, safe for a 4 GB GPU;
 `car_definition_file_full.json` has all 24 catalog cars and needs a bigger GPU
 (25 vehicles crashes a 4 GB card). Switch with
-`CARLA_OBJECTS_FILE=car_definition_file_full.json ros2 launch task_launch master_launch.py`.
+`ros2 launch task_launch master_launch.py objects_definition_file:=$CARLA_PROJECT_ROOT/carla_ros2_ws/src/CARLA-ROS2-DataAcquisition/car_definition_file_full.json`
+(or the older `CARLA_OBJECTS_FILE=car_definition_file_full.json ros2 launch task_launch master_launch.py`, still supported as the fallback default).
 
 ## Installation
 
@@ -181,5 +182,6 @@ default `$CARLA_PROJECT_ROOT/yolopx_dataset/` (override with `DATASET_ROOT`):
 
 ## Notes
 
-- Default town is Town01 (override: `CARLA_TOWN=Town02 ros2 launch ...`).
+- Default town is Town01 (override: `ros2 launch task_launch master_launch.py town:=Town02`,
+  or the older `CARLA_TOWN=Town02 ros2 launch ...`, still supported as the fallback default).
 - Detailed per-node startup (instead of `master_launch.py`): see [MANUAL_LAUNCH.md](MANUAL_LAUNCH.md).

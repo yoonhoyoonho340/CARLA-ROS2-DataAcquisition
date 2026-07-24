@@ -1,8 +1,8 @@
 from launch import LaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
-from launch.actions import ExecuteProcess, IncludeLaunchDescription
-from launch.substitutions import ThisLaunchFileDir
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription
+from launch.substitutions import LaunchConfiguration, ThisLaunchFileDir
 from ament_index_python.packages import get_package_share_directory
 import os
 
@@ -27,9 +27,25 @@ def generate_launch_description():
         os.path.join(detected_repo, "car_definition_file.json")) else fallback_repo
 
     # CARLA_OBJECTS_FILE=car_definition_file_full.json spawns all 24 NPCs (needs >4GB VRAM)
-    objects_file_name = os.environ.get("CARLA_OBJECTS_FILE", "car_definition_file.json")
-    vehicle_def_file_path = os.path.join(repo_root, objects_file_name)
+    # kept as the *default*, still overridable per-run with:
+    #   ros2 launch task_launch master_launch.py objects_definition_file:=/path/to/file.json
+    default_objects_file_name = os.environ.get("CARLA_OBJECTS_FILE", "car_definition_file.json")
+    default_vehicle_def_file_path = os.path.join(repo_root, default_objects_file_name)
 
+    # town default also still overridable via CARLA_TOWN, or per-run with town:=TownXX
+    default_town = os.environ.get("CARLA_TOWN", "Town01")
+
+    declare_objects_file_arg = DeclareLaunchArgument(
+        name='objects_definition_file',
+        default_value=default_vehicle_def_file_path,
+        description='Full path to the CARLA objects/vehicle definition JSON'
+    )
+
+    declare_town_arg = DeclareLaunchArgument(
+        name='town',
+        default_value=default_town,
+        description='CARLA town to load (short name, bridge suffix-matches so no useless reload)'
+    )
 
     # this bridge defaults to role 'ego_vehicle', our json uses 'hero'
     ego_vehicle_launch = IncludeLaunchDescription(
@@ -37,10 +53,9 @@ def generate_launch_description():
              os.path.join(rob_pkg_launch_dir,'carla_ros_bridge_with_example_ego_vehicle.launch.py')
         ),
         launch_arguments={
-            'objects_definition_file': vehicle_def_file_path,
+            'objects_definition_file': LaunchConfiguration('objects_definition_file'),
             'role_name': 'hero',
-            # short town name, bridge suffix-matches so no useless reload
-            'town': os.environ.get("CARLA_TOWN", "Town01"),
+            'town': LaunchConfiguration('town'),
             'timeout': '120',
         }.items()
     )
@@ -61,6 +76,8 @@ def generate_launch_description():
     )
 
     actions = [
+        declare_objects_file_arg,
+        declare_town_arg,
         ego_vehicle_launch,
         way_point_launch,
         control_navig_launch
