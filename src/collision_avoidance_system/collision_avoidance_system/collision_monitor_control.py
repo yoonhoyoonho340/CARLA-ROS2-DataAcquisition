@@ -7,9 +7,12 @@ from carla_msgs.msg import CarlaEgoVehicleStatus
 
 from rclpy.qos import QoSProfile, DurabilityPolicy
 from std_msgs.msg import Float64, Bool
+from nav_msgs.msg import Path, Odometry
 
 import cv2
 import numpy as np
+import math
+import carla
 from collision_avoidance_system.sarround_monitor import SarroundMonitor
 
 
@@ -68,8 +71,89 @@ class CollisionMonitorControl(Node):
             10
         )
 
+        #--- added: traffic light (GT from CARLA) ---
+        self.carla_world = None
+        self.ego = None
+        self.red_light = False
+        try:
+            client = carla.Client('localhost', 2000)
+            client.set_timeout(10.0)
+            self.carla_world = client.get_world()
+        except Exception as e:
+            self.get_logger().warn('CARLA connect failed for traffic light: ' + str(e))
+
+        #--- added: slow down only when the planned route turns ---
+        self.turn_speed = 12.0      # km/h while turning
+        self.turn_angle = 30.0      # deg, heading change that counts as a turn
+        self.turn_lookahead = 40.0  # m, how far ahead on the route to check
+        self.path_xy = []
+        self.path_idx = 0
+        self.ego_xy = None
+        self.turning = False
+        self.subscription_path = self.create_subscription(
+            Path, '/carla/hero/waypoints', self.path_callback,
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.subscription_odom = self.create_subscription(
+            Odometry, '/carla/hero/odometry', self.odom_callback, 10)
+
         #timer for monitoring
         self.timer =self.create_timer(0.1,self.timer_callback)
+
+    def path_callback(self, msg):
+        self.path_xy = [(p.pose.position.x, p.pose.position.y) for p in msg.poses]
+        self.path_idx = 0
+
+    def odom_callback(self, msg):
+        self.ego_xy = (msg.pose.pose.position.x, msg.pose.pose.position.y)
+
+    def turn_ahead(self):
+        pts = self.path_xy
+        if self.ego_xy is None or len(pts) < 3:
+            return False
+        ex, ey = self.ego_xy
+        lo = self.path_idx
+        hi = min(len(pts), lo + 200)
+        best, bi = None, lo
+        for i in range(lo, hi):
+            d = (pts[i][0] - ex) ** 2 + (pts[i][1] - ey) ** 2
+            if best is None or d < best:
+                best, bi = d, i
+        self.path_idx = bi
+        h0 = None
+        dist = 0.0
+        maxdiff = 0.0
+        for i in range(bi, len(pts) - 1):
+            dx = pts[i + 1][0] - pts[i][0]
+            dy = pts[i + 1][1] - pts[i][1]
+            seg = math.hypot(dx, dy)
+            if seg < 1e-3:
+                continue
+            h = math.atan2(dy, dx)
+            if h0 is None:
+                h0 = h
+            diff = abs((h - h0 + math.pi) % (2 * math.pi) - math.pi)
+            maxdiff = max(maxdiff, diff)
+            dist += seg
+            if dist > self.turn_lookahead:
+                break
+        return math.degrees(maxdiff) > self.turn_angle
+
+    def check_red_light(self):
+        if self.carla_world is None:
+            return False
+        try:
+            if self.ego is None:
+                for a in self.carla_world.get_actors().filter('vehicle.*'):
+                    if a.attributes.get('role_name') == 'hero':
+                        self.ego = a
+                        break
+                if self.ego is None:
+                    return False
+            return self.ego.is_at_traffic_light() and \
+                self.ego.get_traffic_light_state() == carla.TrafficLightState.Red
+        except RuntimeError:
+            self.ego = None
+            return False
 
     #call back for timer
     def timer_callback(self,):
@@ -85,8 +169,24 @@ class CollisionMonitorControl(Node):
                 speed_msg.data = max(0.0,self.spd-1.0)
 
             else:
-                speed_msg.data = min(self.speed_limit,self.spd+1.0)
+                speed_msg.data = min(self.speed_limit,self.spd+10.0)
             
+            #--- added: red traffic light -> stop ---
+            red = self.check_red_light()
+            if red != self.red_light:
+                self.red_light = red
+                self.get_logger().info('RED LIGHT: STOP' if red else 'GREEN LIGHT: GO')
+            if red:
+                speed_msg.data = 0.0
+
+            #--- added: slow down only for turns on the route ---
+            turning = self.turn_ahead()
+            if turning != self.turning:
+                self.turning = turning
+                self.get_logger().info('TURN: SLOW %.0f km/h' % self.turn_speed if turning else 'TURN: CLEAR')
+            if turning:
+                speed_msg.data = min(speed_msg.data, self.turn_speed)
+
             #if collision detected, then apply full break AEB
             if collision_possible:
                 speed_msg.data =0.0  #come to a ful stop
