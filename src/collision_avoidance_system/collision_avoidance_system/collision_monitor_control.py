@@ -3,7 +3,7 @@ from rclpy.node import Node
 
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
-from carla_msgs.msg import CarlaEgoVehicleStatus
+from carla_msgs.msg import CarlaEgoVehicleControl, CarlaEgoVehicleStatus
 
 from rclpy.qos import QoSProfile, DurabilityPolicy
 from std_msgs.msg import Float64, Bool
@@ -12,8 +12,11 @@ from nav_msgs.msg import Path, Odometry
 import cv2
 import numpy as np
 import math
+import time
 import carla
+from collision_avoidance_system.longitudinal_control import LongitudinalControl, approach_speed
 from collision_avoidance_system.sarround_monitor import SarroundMonitor
+from collision_avoidance_system.signal_timing import configure_signal_timing
 
 
 
@@ -34,7 +37,8 @@ class CollisionMonitorControl(Node):
 
 
         #monitor and alert module
-        self.monitor_module = SarroundMonitor(self.speed_limit-10)
+        show_detection = self.declare_parameter('show_detection', False).value
+        self.monitor_module = SarroundMonitor(self.speed_limit - 10, show_detection)
 
         #cv bridge for msg to cv image conversion
         self.cvbridge = CvBridge()
@@ -75,12 +79,22 @@ class CollisionMonitorControl(Node):
         self.carla_world = None
         self.ego = None
         self.red_light = False
-        try:
-            client = carla.Client('localhost', 2000)
-            client.set_timeout(10.0)
-            self.carla_world = client.get_world()
-        except Exception as e:
-            self.get_logger().warn('CARLA connect failed for traffic light: ' + str(e))
+        self.carla_client = None
+        self.next_carla_retry = 0.0
+        self.carla_map = None
+        self.signal_stops = []
+        self.signal_timing_ready = False
+        self.holding_signal = None
+        self.signal_stop_pose = None
+        self.aeb_active = False
+        self.desired_speed = 0.0
+        self.odometry_time = None
+        self.control_time = None
+        self.longitudinal = LongitudinalControl()
+        self.vehicle_control_publisher = self.create_publisher(
+            CarlaEgoVehicleControl, '/carla/hero/vehicle_control_cmd', 10)
+        self.planner_control_subscription = self.create_subscription(
+            CarlaEgoVehicleControl, '/carla/hero/planner_control_cmd', self.planner_control_callback, 10)
 
         #--- added: slow down only when the planned route turns ---
         self.turn_speed = 12.0      # km/h while turning
@@ -105,6 +119,17 @@ class CollisionMonitorControl(Node):
 
     def odom_callback(self, msg):
         self.ego_xy = (msg.pose.pose.position.x, msg.pose.pose.position.y)
+        stamp = msg.header.stamp
+        self.odometry_time = stamp.sec + stamp.nanosec * 1e-9
+
+    def planner_control_callback(self, command):
+        if self.spd is None or self.odometry_time is None:
+            return
+        elapsed = 0.05 if self.control_time is None else self.odometry_time - self.control_time
+        self.control_time = self.odometry_time
+        command.throttle, command.brake = self.longitudinal.step(
+            command.throttle, command.brake, self.spd, self.desired_speed, elapsed, self.aeb_active)
+        self.vehicle_control_publisher.publish(command)
 
     def turn_ahead(self):
         pts = self.path_xy
@@ -139,9 +164,26 @@ class CollisionMonitorControl(Node):
         return math.degrees(maxdiff) > self.turn_angle
 
     def check_red_light(self):
-        if self.carla_world is None:
-            return False
         try:
+            if self.carla_world is None:
+                now = time.monotonic()
+                if now < self.next_carla_retry:
+                    return False
+                self.next_carla_retry = now + 2.0
+                self.carla_client = carla.Client('localhost', 2000)
+                self.carla_client.set_timeout(2.0)
+                self.carla_world = self.carla_client.get_world()
+                self.carla_map = self.carla_world.get_map()
+                self.signal_stops.clear()
+                self.signal_timing_ready = False
+            if not self.signal_timing_ready:
+                lights = self.carla_world.get_actors().filter('traffic.traffic_light')
+                if lights:
+                    configure_signal_timing(lights)
+                    for light in lights:
+                        for stop in light.get_stop_waypoints():
+                            self.signal_stops.append((light, stop))
+                    self.signal_timing_ready = True
             if self.ego is None:
                 for a in self.carla_world.get_actors().filter('vehicle.*'):
                     if a.attributes.get('role_name') == 'hero':
@@ -149,15 +191,53 @@ class CollisionMonitorControl(Node):
                         break
                 if self.ego is None:
                     return False
-            return self.ego.is_at_traffic_light() and \
-                self.ego.get_traffic_light_state() == carla.TrafficLightState.Red
+            red = carla.TrafficLightState.Red
+            if self.holding_signal is not None:
+                if self.holding_signal.get_state() == red:
+                    return True
+                self.holding_signal = None
+                self.signal_stop_pose = None
+
+            transform = self.ego.get_transform()
+            lane = self.carla_map.get_waypoint(transform.location)
+            if lane is not None:
+                stopping_distance = max(30.0, (self.spd / 3.6) ** 2 / 1.9 + 14.0)
+                forward = transform.get_forward_vector()
+                route = self.path_xy[self.path_idx:self.path_idx + 110]
+                for light, stop in self.signal_stops:
+                    stop_pose = stop.transform
+                    offset = stop_pose.location - transform.location
+                    distance = offset.x * forward.x + offset.y * forward.y
+                    if not (-1.0 <= distance <= stopping_distance and offset.length() <= stopping_distance + 4.0):
+                        continue
+                    stop_forward = stop_pose.get_forward_vector()
+                    if forward.x * stop_forward.x + forward.y * stop_forward.y < 0.65:
+                        continue
+                    same_lane = (lane.road_id, lane.lane_id) == (stop.road_id, stop.lane_id)
+                    on_route = any(
+                        math.hypot(x - stop_pose.location.x, y + stop_pose.location.y) < 1.8
+                        for x, y in route
+                    )
+                    if (same_lane or on_route) and light.get_state() == red:
+                        self.holding_signal = light
+                        self.signal_stop_pose = stop_pose
+                        self.get_logger().info(f'Red approach: signal {light.id}, {distance:.1f} m before stop line')
+                        return True
+
+            if self.ego.is_at_traffic_light() and self.ego.get_traffic_light_state() == red:
+                self.holding_signal = self.ego.get_traffic_light()
+                return True
+            return False
         except RuntimeError:
             self.ego = None
+            self.carla_world = None
+            self.holding_signal = None
+            self.signal_stop_pose = None
             return False
 
     #call back for timer
     def timer_callback(self,):
-        if self.img_rgb is None or  self.img_seg is None or  self.img_dep is None:
+        if self.img_rgb is None or self.img_seg is None or self.img_dep is None or self.spd is None:
             pass
         else:
             imgs = (self.img_rgb,self.img_dep,self.img_seg)
@@ -177,7 +257,13 @@ class CollisionMonitorControl(Node):
                 self.red_light = red
                 self.get_logger().info('RED LIGHT: STOP' if red else 'GREEN LIGHT: GO')
             if red:
-                speed_msg.data = 0.0
+                limit = 0.0
+                if self.signal_stop_pose is not None:
+                    stop = self.signal_stop_pose
+                    offset = stop.location - self.ego.get_location()
+                    forward = stop.get_forward_vector()
+                    limit = approach_speed(offset.x * forward.x + offset.y * forward.y)
+                speed_msg.data = min(speed_msg.data, limit)
 
             #--- added: slow down only for turns on the route ---
             turning = self.turn_ahead()
@@ -187,14 +273,14 @@ class CollisionMonitorControl(Node):
             if turning:
                 speed_msg.data = min(speed_msg.data, self.turn_speed)
 
-            #if collision detected, then apply full break AEB
-            if collision_possible:
-                speed_msg.data =0.0  #come to a ful stop
-                self.control_speed_publisher.publish(speed_msg)
-            #else apply reduced speed
-            else:
-                self.control_speed_publisher.publish(speed_msg)
-
+            aeb = collision_possible or (self.aeb_active and self.spd > 0.5)
+            if aeb != self.aeb_active:
+                self.get_logger().info('AEB: BRAKE' if aeb else 'AEB: CLEAR')
+            self.aeb_active = aeb
+            if aeb:
+                speed_msg.data = 0.0
+            self.desired_speed = speed_msg.data
+            self.control_speed_publisher.publish(speed_msg)
 
     #callback for vehicle speed
     def vehicle_speed_callback(self,msg):
