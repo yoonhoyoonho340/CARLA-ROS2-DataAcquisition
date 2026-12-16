@@ -5,6 +5,10 @@ import carla
 import rclpy
 from rclpy.node import Node
 
+from .sketch_markings import SketchMarkings
+from .sketch_plaza import Plaza
+from .sketch_hangars import placements, draw_layout
+from .sketch_exhibit import draw_exhibit, draw_ground_cover
 from .signal_timing import JunctionSignals
 from .yield_signs import draw_yield_signs, yield_signs
 
@@ -61,6 +65,11 @@ class SignalEnvironment(Node):
                     self.paint = supplemental_stop_paint(road, self.network)
                     self.yield_signs = yield_signs(road, self.network.approaches)
                     self.next_paint = 0.
+                    self.sketch = "sketch_town" in road.to_opendrive()
+                    self.plaza = Plaza(road) if self.sketch and 'name="G_plaza"' in road.to_opendrive() else None
+                    self.hangars = tuple(placements(road)) if self.sketch else ()
+                    self.markings = SketchMarkings(road) if self.sketch else None
+                    self.next_exhibit = 0.
                     self.world = world
                 if self.viewer is None or not self.viewer.is_alive:
                     self.viewer = next((c.parent for c in world.get_actors().filter('sensor.camera.rgb')
@@ -73,6 +82,16 @@ class SignalEnvironment(Node):
                 return
             self.last_frame = snapshot.frame
             now = snapshot.timestamp.elapsed_seconds
+            if self.sketch and now >= self.next_exhibit:
+                draw_ground_cover(self.world.debug, 61.)
+                self.markings.draw(self.world.debug)
+                draw_exhibit(self.world.debug, 61.)
+                draw_layout(self.world.debug, self.hangars, 61.)
+                if self.plaza:
+                    self.plaza.draw(self.world.debug, 61., False)
+                self.next_exhibit = now + 60.
+            if self.markings and self.markings.signal and snapshot.frame % 4 == 0:
+                self.markings.draw_lamps(self.world.debug, now, .5)
             if now >= self.next_paint:
                 self.next_paint = now + 3.
                 for start, end in self.paint:
