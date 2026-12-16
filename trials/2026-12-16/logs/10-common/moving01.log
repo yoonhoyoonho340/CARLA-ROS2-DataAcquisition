@@ -1,0 +1,34 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 1228615361
+Delta inbound B
+Delta outbound B
+Encounter plan pause 2574 Movement(key='델타 1', gate=409, rate=22, delay=0.0, pause=6.0, trigger=None)
+Delta entry section 2203 2766 pause
+0 [-136.8 -174.4] WAIT 0.0 km/h hazards False
+10 [-183.7 -147.1] DRIVE 40.5 km/h hazards False
+20 [-210.8  -70.5] DRIVE 13.4 km/h hazards False
+Audit dispatch 델타 1 22.8
+Actual movement 델타 1 22.88
+LiDAR motion 1 27.28 at [-276.2  -52. ] velocity [2.6 0.4] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 27.28 shift 0.03 speed 2.29 m/s
+Hazards True 27.3
+Section stop 27.6 [-209.7  -52.1] HOLD yaw 90.7
+30 [-209.7  -52.1] APPROACH SEEN 0.0 km/h hazards True
+LiDAR occupied 1 38.4
+40 [-209.7  -52.1] CROSSING 0.0 km/h hazards True
+Actual gate 델타 1 41.44
+50 [-209.7  -52.1] CROSSING 0.0 km/h hazards True
+LiDAR outgoing 1 51.6
+LiDAR HOLD -> RETURN at 55.92 shift 0.03 speed 0.0 m/s
+LiDAR RETURN -> LANE at 55.92 shift 0.03 speed 0.0 m/s
+Hazards False 55.9
+60 [-209.9  -45.9] DRIVE 8.2 km/h hazards False
+Ring 1 mean 9.8 middle 23.8 exit 8.2
+70 [-222.1  -25.4] DRIVE 15.1 km/h hazards False
+Section complete 78.64 s stops 1
+Frame lag (LiDAR GNSS IMU display front right rear left) [((0, 0, 0, 1, 2, 2, 2, 2), 457), ((0, 0, 0, 2, 2, 2, 2, 2), 433), ((0, 0, 0, 1, 1, 2, 2, 2), 26), ((0, 0, 0, 1, 1, 1, 2, 2), 1)]
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

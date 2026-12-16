@@ -1,0 +1,19 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Static hangars 8
+Delta inbound B
+Delta outbound I
+Delta entry section 2211 2766 hangars
+0 [-139.8 -173.2] WAIT 0.0 km/h hazards False
+10 [-186.2 -144.9] DRIVE 40.5 km/h hazards False
+20 [-210.6  -69.5] DRIVE 12.8 km/h hazards False
+30 [-209.9  -45.3] DRIVE 8.2 km/h hazards False
+Ring 1 mean 18.8 middle 23.5 exit 8.2
+40 [-223.1  -25.1] DRIVE 15.1 km/h hazards False
+Section complete 48.48 s stops 0
+Frame lag (LiDAR GNSS IMU display front right rear left) [((0, 0, 0, 2, 2, 2, 2, 2), 592), ((0, 0, 0, 1, 2, 2, 2, 2), 3), ((0, 0, 0, 1, 1, 1, 1, 1), 3), ((0, 0, 0, 1, 1, 2, 2, 2), 2), ((0, 0, 0, 1, 1, 1, 2, 2), 1)]
+Actual gates 0 planned 0
+LiDAR confirmed passages 0
+LiDAR completed yields 0
+Model contacts set() physical contacts 0

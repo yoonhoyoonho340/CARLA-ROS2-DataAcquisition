@@ -1,0 +1,103 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 3268487955 shared crossing window ends 47.5
+Scenario 알파 3 detour ('A1', 'A4') candidates 2 trigger 5727 rate 21
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.6 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+30 [251.8 -20.3] DRIVE 20.8 km/h hazards False
+40 [208.7 -36.1] DRIVE 15.0 km/h hazards False
+50 [213.9 -84. ] DRIVE 14.7 km/h hazards False
+60 [ 270.4 -104.8] DRIVE 32.7 km/h hazards False
+70 [ 292.2 -199. ] DRIVE 40.2 km/h hazards False
+80 [ 221.4 -248.5] DRIVE 40.2 km/h hazards False
+90 [ 111.7 -237.7] DRIVE 40.2 km/h hazards False
+100 [   2.9 -214.9] DRIVE 40.2 km/h hazards False
+110 [-104.6 -184.6] DRIVE 40.2 km/h hazards False
+120 [-199.8 -130.2] DRIVE 40.2 km/h hazards False
+130 [-209.9  -46.2] DRIVE 21.9 km/h hazards False
+Ring 1 mean 36.3 middle 39.2 exit 21.6
+140 [-242.   -26.2] DRIVE 14.9 km/h hazards False
+LiDAR returns 28 range 45.5 span 23.8 closing False room 5.4 at 140.8
+LiDAR returns 25 range 49.8 span 5.2 closing False room 5.4 at 141.6
+LiDAR returns 46 range 33.9 span 9.0 closing False room 0.0 at 148.0
+LiDAR returns 45 range 31.4 span 5.6 closing False room 0.0 at 148.8
+LiDAR returns 121 range 27.1 span 21.5 closing False room 0.0 at 149.6
+150 [-263.3  -43.7] DRIVE 9.8 km/h hazards False
+LiDAR returns 93 range 29.2 span 19.2 closing False room 0.0 at 150.4
+LiDAR returns 158 range 26.1 span 21.8 closing False room 0.0 at 151.2
+LiDAR returns 128 range 30.2 span 11.7 closing False room 0.0 at 152.0
+LiDAR returns 90 range 34.1 span 3.1 closing False room 0.0 at 152.8
+LiDAR returns 16 range 49.8 span 2.4 closing False room 0.0 at 153.6
+STOP 0 [-269.9  -31.9] 156.4 events {'델타 3': 0.0, '델타 2': 0.0}
+Hazards True 156.4
+Hazards False 159.4
+160 [-269.9  -31.9] DRIVE 0.0 km/h hazards False
+STOP 1 [-270.   -11.5] 169.5 events {'델타 3': 0.0, '델타 2': 0.0}
+Hazards True 169.5
+170 [-270.   -11.5] DROP OFF / HAZARDS 0.0 km/h hazards True
+Hazards False 172.6
+180 [-263.1    1.7] DRIVE 9.8 km/h hazards False
+190 [-242.4  -15.7] DRIVE 11.7 km/h hazards False
+200 [-210.     1.5] DRIVE 18.2 km/h hazards False
+210 [-204.   79.] DRIVE 39.9 km/h hazards False
+220 [-132.1  160.6] DRIVE 40.2 km/h hazards False
+230 [-26.  194.5] DRIVE 40.2 km/h hazards False
+240 [ 84.5 209.3] DRIVE 40.2 km/h hazards False
+250 [195.5 219.6] DRIVE 40.2 km/h hazards False
+260 [289.7 164.5] DRIVE 40.2 km/h hazards False
+270 [277.   66.5] DRIVE 37.0 km/h hazards False
+Ring 2 mean 37.1 middle 40.1 exit 21.6
+280 [214.1  42.1] DRIVE 14.5 km/h hazards False
+290 [208.   -7.2] DRIVE 20.7 km/h hazards False
+300 [208.  -64.7] DRIVE 20.7 km/h hazards False
+310 [ 208.9 -115.5] DRIVE 10.8 km/h hazards False
+LiDAR returns 36 range 38.5 span 6.2 closing False room 0.0 at 313.6
+LiDAR returns 48 range 37.7 span 10.3 closing False room 0.0 at 314.4
+LiDAR returns 37 range 34.4 span 4.9 closing False room 0.0 at 315.2
+320 [ 198.2 -131.5] DRIVE 9.8 km/h hazards False
+330 [ 198.  -101.7] DRIVE 17.0 km/h hazards False
+Departure 알파 3 330.72
+Planned crossing ahead [198.  -18.3]
+LiDAR LANE -> PULL at 335.52 shift 0.03 speed 5.85 m/s
+Hazards True 335.5
+340 [194.4 -57. ] PULL / HAZARDS 11.4 km/h hazards True
+LiDAR PULL -> HOLD at 341.04 shift 3.79 speed 0.01 m/s
+350 [194.2 -54.9] WAIT FOR CROSSING 0.0 km/h hazards True
+LiDAR crossing approach 359.92 hits 8
+360 [194.2 -54.9] APPROACH SEEN 0.0 km/h hazards True
+LiDAR returns 18 range 45.3 span 1.7 closing False room 4.0 at 360.8
+LiDAR crossing occupied 361.44 hits 10
+LiDAR returns 37 range 41.9 span 9.1 closing True room 4.0 at 361.6
+LiDAR returns 39 range 38.6 span 9.7 closing True room 4.0 at 362.4
+LiDAR returns 53 range 35.7 span 9.2 closing True room 4.0 at 363.2
+LiDAR returns 78 range 33.6 span 8.3 closing True room 4.0 at 364.0
+LiDAR returns 145 range 32.7 span 11.5 closing False room 4.0 at 364.8
+LiDAR returns 171 range 32.4 span 12.4 closing False room 4.0 at 365.6
+LiDAR returns 183 range 32.8 span 12.9 closing False room 4.0 at 366.4
+LiDAR returns 135 range 30.8 span 9.5 closing True room 4.0 at 367.2
+LiDAR crossing outgoing 367.6 hits 104
+LiDAR returns 92 range 29.8 span 6.3 closing True room 4.0 at 368.0
+LiDAR returns 45 range 33.6 span 3.1 closing False room 4.0 at 368.8
+LiDAR HOLD -> RETURN at 369.68 shift 3.79 speed 0.0 m/s
+370 [194.2 -54.9] RETURN / HAZARDS 0.0 km/h hazards True
+LiDAR RETURN -> LANE at 375.68 shift 0.32 speed 3.92 m/s
+Hazards False 375.7
+380 [198.  -17.4] DRIVE 20.8 km/h hazards False
+390 [198.   40.1] DRIVE 20.7 km/h hazards False
+400 [195.7  81.6] DRIVE 9.8 km/h hazards False
+LiDAR returns 40 range 38.2 span 7.3 closing False room 0.0 at 400.8
+LiDAR returns 49 range 37.2 span 9.9 closing False room 0.0 at 401.6
+LiDAR returns 25 range 32.9 span 1.8 closing False room 0.0 at 402.4
+알파 3 D 405.0
+410 [210.4  82.1] DRIVE 9.8 km/h hazards False
+420 [208.   43.2] DRIVE 20.5 km/h hazards False
+430 [210.8 -10.5] DRIVE 14.9 km/h hazards False
+440 [258.8 -16.5] DRIVE 20.8 km/h hazards False
+450 [304.8 -45.9] DRIVE 20.8 km/h hazards False
+460 [348.5 -77.3] DRIVE 20.4 km/h hazards False
+STOP 2 [377.7 -82.2] 468.1 events {'델타 3': 0.0, '델타 2': 0.0}
+470 [377.7 -82.2] VISITED 0.0 km/h hazards False
+480 [377.7 -82.2] VISITED 0.0 km/h hazards False
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

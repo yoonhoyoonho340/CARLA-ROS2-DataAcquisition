@@ -1,0 +1,144 @@
+# Sketch Town 실행 가이드
+
+작전차량중대(G)에서 출발해 지정한 이글루에서 각각 한 번 승하차하고 G로 돌아오는 CARLA 시뮬레이션입니다. 먼저 **스테이션 알파 2 → 델타 3**을 실행하면 북단과 남단을 모두 확인할 수 있습니다.
+
+## 1. 최초 준비
+
+실습 환경은 Ubuntu 24.04 x86-64, Python 3.12, Linux용 CARLA 0.9.16입니다. 그래픽 드라이버와 창을 띄울 수 있는 데스크톱 환경이 필요합니다. CARLA 서버와 ROS 배포판은 저장소에 포함되지 않습니다. [CARLA 0.9.16](https://github.com/carla-simulator/carla/releases/tag/0.9.16)을 풀고 아래 경로를 실제 설치 위치에 맞추세요.
+
+```bash
+git clone https://github.com/thk0631/Programming-Project.git
+cd Programming-Project/CARLA-ROS2-DataAcquisition
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+가상환경 생성이 안 되면 Ubuntu의 `python3-venv` 패키지를 설치하세요. 아래 독립 시연에는 ROS가 필요 없습니다. 이미 실습실에서 `bash tools/setup.sh`로 설치했다면 가상환경 대신 `source tools/env.sh`를 사용할 수 있습니다.
+
+## 2. 첫 번째 터미널에서 서버 시작
+
+```bash
+export CARLA_ROOT="$HOME/carla_project/CARLA_0.9.16"
+"$CARLA_ROOT/CarlaUE4.sh" -RenderOffScreen -quality-level=Low -nosound -ResX=640 -ResY=360
+```
+
+서버는 화면 없이 실행됩니다. 첫 터미널을 유지하고 서버가 준비되면 다음 단계로 넘어가세요. 같은 포트에서 ROS 실행 스크립트나 다른 CARLA 서버를 동시에 실행하지 마세요.
+
+## 3. 두 번째 터미널에서 지도와 차량 실행
+
+복제한 상위 디렉터리에서 시작합니다. **`--reset`은 localhost 2000번 서버의 현재 월드와 차량을 모두 교체**합니다. 다른 시연이 끝난 전용 서버에서만 실행하세요.
+
+```bash
+cd Programming-Project/CARLA-ROS2-DataAcquisition
+source .venv/bin/activate
+export PYTHONPATH="$PWD/src/collision_avoidance_system${PYTHONPATH:+:$PYTHONPATH}"
+python3 tools/load_sketch_town.py --reset
+python3 tools/preview_alpha_visit.py --mode station --alpha2-delta3 --seed 2655757914
+```
+
+`Loaded sketch_town_wide.xodr`가 출력되면 지도 준비가 끝납니다. 차량 창에서 주행을 보고 터미널에서 속도와 `Hazards True/False`를 확인하세요. 승하차 시 유턴 중 한 번 약 3초 정차하며 비상등이 켜집니다. 승하차는 정차 시간으로 표현합니다. 녹화는 하지 않습니다.
+
+## 4. 다른 시연 선택
+
+같은 두 번째 터미널에서 한 번에 한 명령만 실행하세요. ESC로 종료하고 이전 도형이 남으면 지도를 다시 불러오세요.
+
+| 확인할 내용 | 명령 |
+|---|---|
+| 스테이션 알파 1 → 알파 2 | `python3 tools/preview_alpha_visit.py --mode station --second 2` |
+| 랜딩 알파 1 → 알파 4 | `python3 tools/preview_alpha_visit.py --mode landing --second 4` |
+| 랜딩 알파 2 → 델타 3 | `python3 tools/preview_alpha_visit.py --mode landing --alpha2-delta3` |
+| 전체 지도와 명칭 | `python3 tools/preview_sketch_grass.py --overview` |
+| 이글루 배치 | `python3 tools/preview_sketch_grass.py --hangars` |
+| 부대입구에서 중대 방향 신호 | `python3 tools/preview_road_drive.py --start H_gate --repeat` |
+| 중대 건물과 출발 구간 | `python3 tools/preview_g.py` |
+| 도로 폭과 공터 | `python3 tools/preview_road_widths.py` 또는 `python3 tools/preview_f_lots.py` |
+| 이동 모형 주차 및 측면 여유 | `python3 tools/preview_sketch_taxi.py --park-f` 또는 `python3 tools/preview_sketch_taxi.py --clearance` |
+
+**스테이션**에서는 방문 대상 모형이 출구를 향해 이글루 안에 대기하고 다른 모형은 출발 방향으로만 움직입니다. **랜딩**에서는 모형이 이글루 입구 앞에 도착해 정차하면 차량이 방문합니다. `--seed`를 생략하면 매번 다른 난수로 일정을 만듭니다. `--second 2`와 `--second 4`는 알파 1 이후 목적지를 선택합니다. `--alpha2-delta3`와 동시에 사용할 수 없습니다. 스테이션과 랜딩에서 경유지는 명령행으로 지정하며 RViz에서 임의의 경유지를 지정하는 기능은 이 시연에 포함되지 않습니다.
+
+## 지도와 구현 범위
+
+- [현재 지도](maps/sketch_town_wide.xodr)와 [초기 지도](maps/sketch_town.xodr)를 구분합니다. A는 위에서부터 델타 1~4, F 주변은 알파 1~4입니다. G는 작전차량중대, H는 부대입구입니다.
+- 차량은 델타로 갈 때 북단(B)이나 남단(I)을 이용합니다. 중앙 전용 구간 C·D는 차량 경로망에서 제외합니다. E는 알파 쪽 연결부입니다.
+- 지도 파일은 도로 형상을 담습니다. 이글루, 건물, 간판, 신호등, 노면 표시와 잔디 질감은 Python 시연 코드와 저장소의 PNG를 함께 사용합니다. 잔디 질감은 화면 처리로 생성합니다.
+- 차량은 사전 경로와 일정·도착 이벤트를 사용하며 GNSS·IMU로 경로를 따라가고 두 모드 모두 원시 LiDAR로 통행을 확인합니다. 이동 모형에는 LiDAR가 관측할 수 있는 CARLA 물리 도형을 배치합니다. 모형과의 겹침은 별도 기하 검사로 평가하므로 CARLA 충돌 센서만으로 판정할 수 없습니다.
+- 서버 연결이 실패하면 첫 터미널의 서버 상태와 포트 2000을 확인하세요. 모듈을 찾지 못하면 두 번째 터미널에서 가상환경과 PYTHONPATH 설정을 다시 실행하세요. 종료 시 시연 창을 먼저 닫고 서버 터미널에서 Ctrl+C를 누르세요.
+
+기존 Town05 RViz 주행은 [별도 실행 절차](README.md#실습실에서-실행하기)를 따르세요.
+
+## 스테이션과 랜딩 경유지 직접 지정
+
+```bash
+python3 tools/preview_alpha_visit.py --mode station --via A2 A4
+python3 tools/preview_alpha_visit.py --mode station --via D3 A1 A4 D2
+python3 tools/preview_alpha_visit.py --mode landing --via D2 D3
+```
+
+한 줄씩 실행하세요. A1~A4와 D1~D4 중 서로 다른 1~8개를 방문 순서대로 입력합니다. 두 모드 모두 지정한 곳에서만 승하차합니다. 스테이션은 목적지의 승하차가 끝나야 해당 모형이 출발할 수 있습니다. 랜딩에서는 지정한 곳으로 향하는 모형만 이동합니다.
+
+## 돌발상황 선택과 확인
+
+기본값 `--encounter auto`는 요청한 경로를 먼저 확정한 뒤 실행 가능한 상황 한 건을 시드로 선택합니다. 기존 갓길 양보와 델타 주기장 교차도 자동 후보입니다. 예약할 수 없는 경우 운행 시작 전에 이유를 출력합니다. 경유지를 추가하거나 순서를 변경하지 않습니다.
+
+아래는 각 유형을 직접 선택하는 예시입니다. 같은 명령에서 `--seed 42`로 후보를 재현할 수 있습니다.
+
+| 유형 | 실행 예시 | 확인할 동작 |
+|---|---|---|
+| 후방 출발 | `python3 tools/preview_alpha_visit.py --mode station --via D3 D4 --encounter rear --seed 42` | D3 승하차 후 뒤쪽 D1에서 출발해 합류로로 이동 |
+| 진입로 조우 | `python3 tools/preview_alpha_visit.py --mode station --via D2 D3 --encounter access --seed 42` | 델타에 진입하기 전에 통행 대기 |
+| 연속 통과 | `python3 tools/preview_alpha_visit.py --mode landing --via A2 A3 --encounter consecutive --seed 42` | 첫 모형 이탈 후 두 번째 모형까지 기다림 |
+| 통과 중 정지 | `python3 tools/preview_alpha_visit.py --mode landing --via A2 --encounter pause --seed 42` | 교차 구간에서 모형이 6초간 정지했다가 진행 |
+| 동시 접근 | `python3 tools/preview_alpha_visit.py --mode station --via A2 --encounter simultaneous --seed 42` | 서로 다른 방향에서 두 모형이 접근하고 순서대로 합류 |
+| 출발 지연 | `python3 tools/preview_alpha_visit.py --mode station --via A2 --encounter delayed --seed 42` | 출발 계획 통지 후 실제 이동까지 5초 대기 |
+
+실행 가능한 유형은 경로와 대기 모형 수에 따라 다릅니다. 후방 출발과 동시 접근은 스테이션에서만 선택할 수 있습니다. 랜딩에서 연속 통과를 선택하려면 첫 구역에 도착할 모형이 두 대 이상 필요합니다. 특정 유형이 불가능하면 프로그램이 가능한 선택지를 표시합니다.
+
+배경 교통이 출발 계획에서 접근·교차·이탈 지점을 전달합니다. 진입로에서는 셔틀이 비상등을 켜고 차로에서 대기합니다. 실제 모형 위치와 속도는 양보 제어에 전달하지 않습니다. 정차한 셔틀이 원시 LiDAR로 각 구간을 순서대로 관측해야 하며, 두 대가 예약된 경우 첫 통과 직후 빈 시간이 있어도 두 번째 통과를 기다립니다.
+
+- `Actual gates`는 배경 모형 중심이 계획된 교차 지점에 도달한 수입니다.
+- `LiDAR confirmed passages`는 관측으로 확인된 통과 횟수입니다. 센서가 모형의 고유 ID를 판별하지는 않습니다.
+- `LiDAR completed yields`는 셔틀의 양보 완료 횟수입니다. 연속 통과와 동시 접근은 두 대 통과에 양보 한 번이 정상입니다.
+- `--require-encounter`를 추가하면 종료할 때 실제 교차 수와 관측 수가 계획과 일치하고 양보가 완료됐는지 검사합니다. 접촉은 `Model contacts`와 `physical contacts`에서 별도로 확인하세요.
+
+서버 없이 확인하려면 위 Python 환경에서 `python3 tools/check_sketch_encounters.py`, `python3 tools/check_sketch_routes.py`, `python3 tools/check_sketch_yield.py`를 각각 실행합니다.
+
+## 알파 1 → 2 → 4 스테이션 LiDAR 시연
+
+서버와 지도를 위 방법으로 준비한 뒤 같은 두 번째 터미널에서 실행합니다.
+
+```bash
+python3 tools/preview_alpha_visit.py --mode station --alpha-tour --seed 2655757914
+```
+
+이 옵션에서는 모형 내부에 CARLA 물리 도형을 함께 배치합니다. 도형은 외관을 근사하므로 접촉 센서와 모형 외곽 겹침을 따로 확인합니다. 출발 후보와 시점, 이동 속도는 시드에 따라 결정합니다. 장애물 판단에는 차량의 360도 비시맨틱 LiDAR 원본 점군을 사용합니다. 자차 GNSS와 IMU로 자차 움직임을 보정하며 출발 전에 지도에서 오른쪽 갓길 폭을 계산합니다. 화면 오른쪽 아래는 LiDAR 평면도입니다. 3인칭 카메라는 화면 표시 전용입니다.
+
+터미널에서 LANE → PULL → HOLD → RETURN → LANE 순서, LiDAR completed yields, Model contacts와 physical contacts를 확인합니다. 승하차 정차는 STOP 0~2, 중대 복귀는 STOP 3으로 기록합니다. 센서 판정 단위 시험은 `python3 tools/check_sketch_yield.py`로 실행합니다.
+
+### 교차 구간에 들어가기 전 양보
+
+출발 이벤트가 발생하면 배경 시뮬레이터가 예정 경로를 한 번 전달합니다. 차량은 남은 경로와 교차하는 곳을 찾아 그 전에 오른쪽 갓길로 이동합니다. 이때 진입과 복귀를 위해 연속 28m의 공간을 확인합니다. 배경 모형의 현재 위치·속도·도착 상태는 양보 판단에 전달하지 않습니다.
+
+정차한 차량은 LiDAR 점군을 자차 GNSS·IMU 기준으로 보정해 교차 지점 진입, 점유, 반대편 이동을 순서대로 확인합니다. 각 단계에 연속 3회 관측이 필요합니다. 통과 후 복귀 공간이 1초 이상 비어야 차로에 복귀하고 비상등을 끕니다. 관측이 끊기면 대기 시간만으로 출발하지 않습니다. 두 대의 출발 계획이 있는 경우에는 각 통과를 순서대로 확인합니다.
+
+### 델타 주기장 내 양보
+
+```bash
+python3 tools/preview_alpha_visit.py --mode station --via D2 D4 --seed 42
+```
+
+북단으로 들어가 델타 2에서 승하차하고 델타 4로 이동할 때, 델타 3의 출발 경로와 교차합니다. 델타 2와 4 사이는 같은 직선을 따라 이동하며 교차 지점 전에 비상등을 켜고 기다립니다. 출발 이벤트와 예정 경로로 교차 후보를 찾고, 차량 LiDAR에서 진입과 점유, 이탈 및 빈 공간을 확인한 뒤 진행합니다. 델타 4에서 승하차한 뒤 주기장 끝에서 크게 돌아 남단으로 복귀합니다. 방문 번호가 오름차순 또는 내림차순이면 이글루 사이에 유턴이 없습니다. 방문 순서가 반대로 바뀌면 주기장 끝에서 방향을 바꿉니다.
+
+### 외곽 도로 속도와 델타 진출입
+
+스테이션은 델타 첫 방문 지점과 마지막 방문 지점에 맞춰 회전 위치를 결정합니다. 예를 들어 `--mode station --via D2 D3`에서는 델타 1과 4 앞을 지나지 않고 2와 3 사이를 직진합니다. 경유 순서를 반대로 지정할 수도 있습니다. 돌발상황을 목적으로 경로를 연장하지 않습니다.
+
+북단과 남단의 순항 목표는 40km/h이고 양 끝 85m에서는 20km/h와 40km/h 사이를 부드럽게 전환합니다. 곡률과 장애물에 따른 속도 제한이 우선합니다. 터미널의 Ring 출력에서 mean은 진출입 포함 평균, middle은 순항 구간 평균, exit는 출구 속도입니다.
+
+### 남단으로 델타 진입 후 북단으로 알파 복귀
+
+```bash
+python3 tools/preview_alpha_visit.py --mode station --via D4 A2 A3 --south-first --require-encounter --seed 2652359219
+```
+
+`--south-first`는 중대에서 델타로 출발하는 첫 구간을 남단으로 지정합니다. 다음 목적지 알파 2는 북단으로 연결됩니다. `--require-encounter`는 실제 교차와 LiDAR 확인, 양보 완료를 검사합니다. 실제 양보 완료는 종료 로그의 `LiDAR completed yields`로 확인합니다.

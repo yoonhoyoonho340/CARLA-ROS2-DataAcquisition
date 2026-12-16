@@ -1,0 +1,384 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-inbound 2628 Movement(key='델타 2', gate=1649, rate=39.26190476190476, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-2 2628 Movement(key='델타 2', gate=1649, rate=39.26190476190476, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-3 2628 Movement(key='델타 3', gate=1649, rate=35.84782608695652, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 1228615361
+Delta inbound B
+Delta outbound B
+Encounter plan pause 2574 Movement(key='델타 1', gate=409, rate=22, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound B
+seed 1228615361
+Delta inbound B
+Delta outbound B
+Encounter plan access 2574 Movement(key='델타 1', gate=409, rate=22, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound B
+seed 1228615361
+Delta inbound B
+Delta outbound B
+Encounter plan delayed 2574 Movement(key='델타 1', gate=409, rate=22, delay=5.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound B
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-inbound 2628 Movement(key='델타 3', gate=1774, rate=38.56521739130435, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-inbound 2628 Movement(key='델타 2', gate=1774, rate=42.23809523809524, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound B
+Encounter plan pause 2574 Movement(key='델타 3', gate=1210, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+seed 2652359219
+Delta inbound I
+Delta outbound B
+Scenario 알파 4 5437 18
+Delta inbound I
+Delta outbound B
+seed 42
+Encounter plan head-on 413 Movement(key='알파 1', gate=575, rate=14.5, delay=0.0, pause=0.0, trigger=None)
+seed 42
+seed 42
+Encounter plan overtake 757 Movement(key='알파 1', gate=575, rate=16.8, delay=0.0, pause=0.0, trigger=None)
+seed 42
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 397 Movement(key='알파 1', gate=855, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound B
+Encounter plan pause 397 Movement(key='알파 4', gate=974, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound I
+Delta outbound B
+seed 42
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan access 2574 Movement(key='델타 2', gate=1329, rate=32, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 2574 Movement(key='델타 2', gate=1329, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delayed 2574 Movement(key='델타 2', gate=1329, rate=32, delay=5.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan consecutive 2574 Movement(key='델타 3', gate=1210, rate=32.0, delay=0.0, pause=0.0, trigger=None) Movement(key='델타 2', gate=1329, rate=32.0, delay=5.28125, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan merge-shoulder 397 Movement(key='알파 1', gate=855, rate=32.0, delay=0.0, pause=0.0, trigger=None) Movement(key='알파 4', gate=974, rate=35.0, delay=0.0, pause=0.0, trigger=754)
+Delta inbound I
+Delta outbound I
+Audit dispatch 알파 1 1.0
+Audit dispatch 알파 4 60.0
+Actual movement 알파 1 60.0
+Actual gate 알파 1 60.0
+알파 1 HOME 60.0
+델타 1 HOME 60.0
+델타 4 HOME 60.0
+seed 60556223
+Delta inbound I
+Delta outbound I
+Encounter plan merge-shoulder 397 Movement(key='알파 1', gate=855, rate=32.0, delay=0.0, pause=0.0, trigger=None) Movement(key='알파 4', gate=974, rate=35.0, delay=0.0, pause=0.0, trigger=754)
+Delta inbound I
+Delta outbound I
+Audit dispatch 알파 1 1.0
+Audit dispatch 알파 4 60.0
+Actual movement 알파 1 60.0
+Actual gate 알파 1 60.0
+알파 1 HOME 60.0
+델타 1 HOME 60.0
+델타 4 HOME 60.0
+seed 42
+seed 42
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 2574 Movement(key='델타 2', gate=364, rate=22, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan rear 5229 Movement(key='알파 3', gate=385, rate=20.0, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+Audit dispatch 알파 3 1.0
+seed 42
+Encounter plan rear 958 Movement(key='알파 3', gate=385, rate=20.0, delay=0.0, pause=0.0, trigger=None)
+Audit dispatch 알파 3 1.0
+seed 42
+Scenario 알파 4 837 20
+seed 42
+Encounter plan pause 397 Movement(key='알파 2', gate=974, rate=32, delay=0.0, pause=6.0, trigger=None)
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 0.64
+LiDAR small crossing approach 0.24 gap 17.0 m lateral 22.5 km/h
+LiDAR small crossing occupied 1.44
+LiDAR small crossing clear 2.32
+LiDAR small crossing approach 0.24 gap 17.0 m lateral 22.5 km/h
+LiDAR small crossing occupied 1.44
+LiDAR small crossing clear 2.32
+LiDAR small crossing approach 0.24 gap 17.0 m lateral 22.5 km/h
+LiDAR small crossing occupied 1.44
+LiDAR bay occupied A4 1.6
+LiDAR motion 1 0.72 at [203.  -46.9] velocity [0.  4.8] junction [203. -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.96 at [147.1 -91. ] velocity [3.6 0. ] junction [203. -91.]
+LiDAR LANE -> HOLD at 0.96 shift 0.0 speed 2.0 m/s
+LiDAR stationary in stand 1 9.2 at [145. -91.]
+LiDAR HOLD -> RETURN at 9.2 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 9.2 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 10.4 at [-274.2  -31.2] velocity [3.6 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 10.4 shift 0.0 speed 2.0 m/s
+LiDAR stationary in stand 1 18.88 at [-275.5  -31.2]
+LiDAR HOLD -> RETURN at 18.88 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 18.88 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 1.28 at [ 203.  -145.8] velocity [0.  2.3] junction [203. -56.]
+LiDAR direction overtake 1.28
+LiDAR motion 1 1.28 at [ 203.  -145.8] velocity [0.  2.3] junction [203. -56.]
+LiDAR direction head-on 1.28
+LiDAR motion 1 6.0 at [203.  -46.7] velocity [0.  2.8] junction [203. -21.]
+LiDAR LANE -> HOLD at 6.0 shift 0.0 speed 0.0 m/s
+LiDAR occupied 1 8.56
+LiDAR outgoing 1 22.88
+LiDAR HOLD -> RETURN at 23.92 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 23.92 shift 0.0 speed 0.0 m/s
+LiDAR inbound to Delta row 0.64
+LiDAR motion 1 0.64 at [-218.   -21.8] velocity [-6.2 -1.3] junction [-263.  -21.]
+LiDAR aisle occupied 6.96 [-257.1  -30. ]
+LiDAR bay occupied 델타 2 22.0
+LiDAR aisle clear 델타 2 22.0
+LiDAR inbound to Delta row 0.64
+LiDAR motion 1 0.64 at [-218.   -20.2] velocity [-6.2  1.3] junction [-263.  -21.]
+LiDAR aisle occupied 6.96 [-257.1  -12. ]
+LiDAR bay occupied 델타 3 22.0
+LiDAR aisle clear 델타 3 22.0
+LiDAR motion 1 2.8 at [-277.1  -51.7] velocity [2.4 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 2.8 shift 0.0 speed 0.0 m/s
+LiDAR occupied 1 14.72
+LiDAR outgoing 1 28.72
+LiDAR HOLD -> RETURN at 29.76 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 29.76 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 3.52 at [-290.   -10.7] velocity [3.5 0. ] junction [-270.    -10.75]
+LiDAR LANE -> HOLD at 3.52 shift 0.0 speed 0.0 m/s
+LiDAR inbound to Delta row 0.64
+LiDAR motion 1 0.64 at [-223.9  -21.9] velocity [-6.  -1.4] junction [-263.  -21.]
+LiDAR aisle occupied 6.16 [-257.2  -29.9]
+LiDAR bay occupied 델타 2 14.32
+LiDAR aisle clear 델타 2 14.32
+LiDAR motion 1 0.72 at [203.  -47.2] velocity [0.  4.3] junction [203. -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.72 at [-274.2  -31.2] velocity [3.6 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 2.0 m/s
+LiDAR HOLD -> RETURN at 2.72 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 2.72 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.8 at [202.3 -98.6] velocity [-2.1  1.8] junction [203. -91.]
+LiDAR occupied 1 0.8
+LiDAR direction head-on 1.12
+LiDAR motion 1 0.72 at [-274.2  -31.2] velocity [3.6 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 2.0 m/s
+LiDAR bay occupied A2 102.6
+LiDAR motion 1 0.72 at [-274.2  -31.2] velocity [3.6 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 2.0 m/s
+LiDAR bay occupied neighbour 8.16
+LiDAR stationary in stand 1 10.72 at [-275.5  -31.2]
+LiDAR HOLD -> RETURN at 10.72 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 10.72 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.72 at [-274.2  -31.2] velocity [3.6 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 2.0 m/s
+LiDAR stationary in stand 1 15.84 at [-275.5  -31.2]
+LiDAR HOLD -> RETURN at 15.84 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 15.84 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.72 at [-274.2  -31.2] velocity [3.6 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 2.0 m/s
+LiDAR stationary in stand 1 5.36 at [-275.5  -31.2]
+LiDAR HOLD -> RETURN at 5.36 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 5.36 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 9.36 at [-272.5  -31.2] velocity [2.9 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 9.36 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.64 at [ 203.  -105.8] velocity [0. 5.] junction [203. -56.]
+LiDAR direction overtake 0.64
+LiDAR LANE -> PULL at 0.64 shift 0.0 speed 0.0 m/s
+LiDAR PULL -> HOLD at 1.68 shift 3.9 speed 0.0 m/s
+LiDAR alongside overtake 9.12
+LiDAR edge pass overtake 10.08 shift 3.9
+LiDAR passed overtake 13.92
+LiDAR motion 1 0.64 at [ 203.  -105.8] velocity [0. 5.] junction [203. -56.]
+LiDAR direction head-on 0.64
+LiDAR LANE -> PULL at 0.64 shift 0.0 speed 0.0 m/s
+LiDAR PULL -> HOLD at 1.68 shift 3.9 speed 0.0 m/s
+LiDAR alongside head-on 9.12
+LiDAR edge pass head-on 10.08 shift 3.9
+LiDAR passed head-on 13.92
+LiDAR HOLD -> RETURN at 14.96 shift 3.9 speed 0.0 m/s
+LiDAR motion 1 0.72 at [203.  -54.1] velocity [0.  4.5] junction [203. -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 7.2 at [203.  -53.8] velocity [0.  2.7] junction [203. -21.]
+LiDAR LANE -> PULL at 7.2 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.72 at [-274.2  -31.2] velocity [3.6 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 2.0 m/s
+LiDAR stationary in stand 1 5.36 at [-275.5  -31.2]
+LiDAR HOLD -> RETURN at 5.36 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 5.36 shift 0.0 speed 0.0 m/s
+LiDAR motion 2 6.72 at [-270.1  -31.2] velocity [3.7 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 6.72 shift 0.0 speed 0.0 m/s
+LiDAR motion 1 0.72 at [203.  -76.8] velocity [0. 5.] junction [203. -21.]
+LiDAR motion 2 0.72 at [203.    1.8] velocity [ 0. -5.] junction [203. -21.]
+LiDAR LANE -> HOLD at 0.72 shift 0.0 speed 0.0 m/s
+LiDAR occupied 2 2.56
+LiDAR outgoing 2 10.0
+LiDAR occupied 1 10.0
+LiDAR outgoing 1 15.52
+LiDAR HOLD -> RETURN at 16.56 shift 0.0 speed 0.0 m/s
+LiDAR RETURN -> LANE at 16.56 shift 0.0 speed 0.0 m/s

@@ -1,0 +1,84 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 2655757914 shared crossing window ends 26.2
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+Departure 델타 3 2.72
+Departure 델타 1 9.92
+10 [342.8 -79.9] DRIVE 20.7 km/h hazards False
+Departure 델타 2 17.12
+20 [300.4 -45.6] DRIVE 20.7 km/h hazards False
+Departure 델타 4 24.56
+30 [253.  -20.3] DRIVE 20.7 km/h hazards False
+40 [208.8 -35.5] DRIVE 14.6 km/h hazards False
+50 [208.  -90.3] DRIVE 20.8 km/h hazards False
+델타 3 D 58.2
+LiDAR returns 37 range 38.5 span 7.0 closing False room 0.0 at 59.2
+LiDAR returns 49 range 37.4 span 9.7 closing False room 0.0 at 60.0
+60 [ 210.  -127.7] DRIVE 9.8 km/h hazards False
+LiDAR returns 25 range 33.2 span 1.8 closing False room 0.0 at 60.8
+델타 1 D 63.1
+STOP 0 [ 203.4 -133.3] 64.4 events {'알파 1': 0.0, '알파 4': 0.0, '알파 2': 0.0}
+Hazards True 64.4
+델타 2 D 65.5
+Hazards False 67.4
+70 [ 200.8 -133. ] DRIVE 9.3 km/h hazards False
+델타 4 D 70.9
+80 [ 197.4 -106.6] DRIVE 14.3 km/h hazards False
+90 [169. -98.] DRIVE 9.8 km/h hazards False
+LiDAR returns 19 range 37.0 span 3.3 closing False room 5.5 at 90.4
+LiDAR returns 48 range 36.9 span 9.5 closing False room 5.5 at 91.2
+STOP 1 [160.7 -91.5] 95.4 events {'알파 1': 0.0, '알파 4': 0.0, '알파 2': 0.0}
+Hazards True 95.4
+Hazards False 98.4
+100 [160.7 -90.9] DRIVE 4.5 km/h hazards False
+Departure 알파 3 103.52
+Planned crossing ahead [198.  -18.3]
+110 [183.2 -87.2] DRIVE 12.5 km/h hazards False
+LiDAR LANE -> PULL at 116.24 shift 0.03 speed 4.65 m/s
+Hazards True 116.2
+120 [194.8 -58. ] PULL / HAZARDS 11.4 km/h hazards True
+LiDAR PULL -> HOLD at 121.6 shift 3.78 speed 0.01 m/s
+130 [194.2 -54.1] WAIT FOR CROSSING 0.0 km/h hazards True
+LiDAR crossing approach 139.52 hits 8
+LiDAR returns 15 range 46.5 span 0.6 closing False room 4.0 at 140.0
+140 [194.2 -54.1] APPROACH SEEN 0.0 km/h hazards True
+LiDAR returns 28 range 43.9 span 5.8 closing True room 4.0 at 140.8
+LiDAR crossing occupied 141.28 hits 8
+LiDAR returns 40 range 41.1 span 9.9 closing True room 4.0 at 141.6
+LiDAR returns 40 range 38.6 span 9.8 closing True room 4.0 at 142.4
+LiDAR returns 47 range 36.1 span 9.5 closing True room 4.0 at 143.2
+LiDAR returns 60 range 33.9 span 9.0 closing True room 4.0 at 144.0
+LiDAR returns 91 range 32.5 span 9.0 closing True room 4.0 at 144.8
+LiDAR returns 147 range 31.9 span 11.7 closing False room 4.0 at 145.6
+LiDAR returns 168 range 31.7 span 12.1 closing False room 4.0 at 146.4
+LiDAR returns 186 range 31.9 span 12.8 closing False room 4.0 at 147.2
+LiDAR returns 167 range 30.7 span 11.3 closing False room 4.0 at 148.0
+LiDAR returns 135 range 28.2 span 8.9 closing True room 4.0 at 148.8
+LiDAR crossing outgoing 148.8 hits 98
+LiDAR returns 91 range 29.3 span 6.2 closing False room 4.0 at 149.6
+150 [194.2 -54.1] CHECK CLEAR 0.0 km/h hazards True
+LiDAR returns 54 range 32.8 span 3.6 closing False room 4.0 at 150.4
+LiDAR returns 15 range 32.8 span 0.8 closing False room 4.0 at 151.2
+LiDAR HOLD -> RETURN at 151.36 shift 3.78 speed 0.0 m/s
+LiDAR RETURN -> LANE at 157.36 shift 0.32 speed 3.92 m/s
+Hazards False 157.4
+160 [198.  -26.3] DRIVE 21.3 km/h hazards False
+170 [198.   31.5] DRIVE 20.8 km/h hazards False
+180 [196.2  77.9] DRIVE 9.8 km/h hazards False
+LiDAR returns 46 range 38.3 span 9.9 closing False room 0.0 at 182.4
+LiDAR returns 50 range 36.3 span 9.5 closing False room 0.0 at 183.2
+STOP 2 [202.6  91.3] 187.3 events {'알파 1': 0.0, '알파 4': 0.0, '알파 2': 0.0}
+Hazards True 187.3
+190 [202.6  91.3] DROP OFF / HAZARDS 0.0 km/h hazards True
+Hazards False 190.3
+200 [209.1  73.9] DRIVE 9.8 km/h hazards False
+210 [208.   25.6] DRIVE 21.1 km/h hazards False
+알파 3 D 217.0
+220 [220.7 -17.1] DRIVE 14.6 km/h hazards False
+230 [276.1 -19. ] DRIVE 20.8 km/h hazards False
+240 [314.9 -60.3] DRIVE 20.8 km/h hazards False
+250 [364.8 -80. ] DRIVE 17.7 km/h hazards False
+STOP 3 [377.7 -82.2] 255.0 events {'알파 1': 0.0, '알파 4': 0.0, '알파 2': 0.0}
+260 [377.7 -82.2] VISITED 0.0 km/h hazards False
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

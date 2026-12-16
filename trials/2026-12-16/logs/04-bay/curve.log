@@ -1,0 +1,113 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 397 Movement(key='알파 1', gate=855, rate=32, delay=0.0, pause=6.0, trigger=None)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+델타 2 HOME 29.4
+30 [254.7 -20.2] DRIVE 13.3 km/h hazards False
+델타 3 HOME 31.8
+Audit dispatch 알파 1 37.2
+Actual movement 알파 1 37.28
+40 [241.6 -21.6] DRIVE 3.4 km/h hazards False
+50 [232.4 -23.4] DRIVE 3.4 km/h hazards False
+LiDAR motion 2 60.08 at [175.3 -21. ] velocity [2.3 0.1] junction [203. -21.]
+LiDAR LANE -> HOLD at 60.08 shift 0.05 speed 0.94 m/s
+Hazards True 60.1
+60 [223.  -24.5] APPROACH SEEN 3.4 km/h hazards True
+DEBUG 60.9 [(2, 0.0, array([180.53, -20.88]), array([203., -21.]), False)] observed []
+LiDAR occupied 2 62.16
+DEBUG 62.5 [(2, 0.0, array([191.68, -20.81]), array([203., -21.]), True)] observed []
+Actual gate 알파 1 63.92
+DEBUG 64.1 [(2, 0.0, array([199.13, -24.67]), array([203., -21.]), True)] observed []
+DEBUG 65.7 [(2, 0.0, array([199.13, -24.67]), array([203., -21.]), True)] observed []
+DEBUG 67.3 [(2, 0.0, array([199.13, -24.67]), array([203., -21.]), True)] observed []
+DEBUG 68.9 [(2, 0.0, array([199.13, -24.67]), array([203., -21.]), True)] observed []
+70 [223.  -24.5] CROSSING 0.0 km/h hazards True
+DEBUG 70.5 [(2, 0.0, array([201.08, -27.16]), array([203., -21.]), True)] observed []
+DEBUG 72.1 [(2, 0.0, array([205.52, -37.12]), array([203., -21.]), True)] observed []
+LiDAR outgoing 2 72.4
+LiDAR HOLD -> RETURN at 73.44 shift 0.05 speed 0.0 m/s
+LiDAR RETURN -> LANE at 73.44 shift 0.05 speed 0.0 m/s
+Hazards False 73.5
+80 [216.5 -26.4] DRIVE 10.6 km/h hazards False
+알파 1 HOME 89.5
+90 [208.  -54.8] DRIVE 11.0 km/h hazards False
+100 [ 208.  -107.7] DRIVE 15.2 km/h hazards False
+LiDAR bay occupied 알파 1 102.64
+110 [ 205.4 -132.8] DRIVE 7.4 km/h hazards False
+STOP 0 [ 203.6 -133.2] 111.5
+Hazards True 111.5
+Hazards False 114.6
+120 [ 195.9 -127.9] DRIVE 9.8 km/h hazards False
+130 [204.5 -95.4] DRIVE 18.1 km/h hazards False
+140 [258.7 -98.8] DRIVE 29.9 km/h hazards False
+150 [ 293.9 -181.9] DRIVE 40.2 km/h hazards False
+160 [ 238.3 -246.7] DRIVE 40.3 km/h hazards False
+170 [ 127.8 -243.3] DRIVE 40.2 km/h hazards False
+180 [  19.8 -217.5] DRIVE 40.2 km/h hazards False
+190 [ -88.2 -189.7] DRIVE 40.2 km/h hazards False
+200 [-188.4 -142.9] DRIVE 40.2 km/h hazards False
+210 [-209.7  -55.9] DRIVE 23.4 km/h hazards False
+Ring 1 mean 36.3 middle 39.2 exit 21.6
+LiDAR motion 11 213.36 at [-272.1  -33.5] velocity [ 1.8 -1.8] junction [-270.    -51.75]
+LiDAR LANE -> HOLD at 213.36 shift 0.21 speed 4.35 m/s
+Hazards True 213.4
+DEBUG 214.5 [(11, 0.24, array([-272.85,  -31.12]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 4, array([-273.22,  -31.27])), ('델타 3', 16, array([-272.83,   -9.33]))]
+DEBUG 216.1 [(11, 1.84, array([-272.85,  -31.12]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 4, array([-273.23,  -31.27])), ('델타 3', 11, array([-273.81,  -10.89]))]
+DEBUG 217.7 [(11, 3.44, array([-272.85,  -31.12]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 4, array([-273.23,  -31.27])), ('델타 3', 11, array([-273.81,  -10.89]))]
+LiDAR stationary in stand 11 218.48 at [-275.5  -31.3]
+LiDAR HOLD -> RETURN at 218.48 shift 0.23 speed 0.0 m/s
+LiDAR RETURN -> LANE at 218.48 shift 0.23 speed 0.0 m/s
+Hazards False 218.6
+220 [-211.6  -34.6] DRIVE 3.6 km/h hazards False
+230 [-230.6  -24.9] DRIVE 17.2 km/h hazards False
+LiDAR motion 12 231.92 at [-275.3  -13.3] velocity [ 0.1 -2.7] junction [-270.    -51.75]
+LiDAR LANE -> HOLD at 231.92 shift -0.02 speed 4.85 m/s
+Hazards True 231.9
+DEBUG 232.1 [(12, 0.0, array([-275.48,  -10.84]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 65, array([-274.87,  -31.3 ])), ('델타 3', 79, array([-275.48,  -10.84]))]
+LiDAR bay occupied 델타 2 232.8
+DEBUG 233.7 [(12, 0.0, array([-275.2 ,  -10.75]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 78, array([-274.58,  -31.29])), ('델타 3', 99, array([-275.2 ,  -10.75]))]
+DEBUG 235.3 [(12, 0.0, array([-275.2 ,  -10.75]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 78, array([-274.58,  -31.29])), ('델타 3', 99, array([-275.2 ,  -10.75]))]
+DEBUG 236.9 [(12, 0.0, array([-275.2 ,  -10.75]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 78, array([-274.58,  -31.29])), ('델타 3', 99, array([-275.2 ,  -10.75]))]
+LiDAR stationary in stand 12 237.12 at [-275.5  -10.8]
+LiDAR HOLD -> RETURN at 237.12 shift 0.03 speed 0.0 m/s
+LiDAR RETURN -> LANE at 237.12 shift 0.03 speed 0.0 m/s
+Hazards False 237.2
+240 [-244.1  -26.7] DRIVE 5.8 km/h hazards False
+250 [-256.9  -43.5] DRIVE 7.8 km/h hazards False
+STOP 1 [-263.1  -31.8] 256.8
+Hazards True 256.8
+Hazards False 259.8
+260 [-263.1  -31.8] DRIVE 0.0 km/h hazards False
+LiDAR bay occupied 델타 3 261.36
+270 [-263.   -12.6] DRIVE 6.1 km/h hazards False
+STOP 2 [-263.   -11.3] 271.3
+Hazards True 271.3
+Hazards False 274.3
+280 [-260.6   -0.7] DRIVE 9.7 km/h hazards False
+290 [-244.   -15.2] DRIVE 11.1 km/h hazards False
+300 [-210.1   -1.1] DRIVE 16.1 km/h hazards False
+310 [-205.9   73.8] DRIVE 39.1 km/h hazards False
+320 [-137.   157.9] DRIVE 40.2 km/h hazards False
+330 [-31.4 193.2] DRIVE 40.2 km/h hazards False
+340 [ 78.9 209.2] DRIVE 40.2 km/h hazards False
+350 [189.9 220. ] DRIVE 40.2 km/h hazards False
+360 [286.1 168.8] DRIVE 40.2 km/h hazards False
+370 [281.1  69.8] DRIVE 38.1 km/h hazards False
+Ring 2 mean 37.1 middle 40.1 exit 21.6
+380 [215.9  43.3] DRIVE 14.3 km/h hazards False
+390 [208.2  -3.3] DRIVE 17.9 km/h hazards False
+400 [248.3 -17.1] DRIVE 20.8 km/h hazards False
+410 [298.8 -37.4] DRIVE 20.8 km/h hazards False
+420 [338.2 -75.6] DRIVE 18.5 km/h hazards False
+STOP 3 [377.5 -82.1] 429.8
+430 [377.5 -82.1] VISITED 0.0 km/h hazards False
+440 [377.5 -82.1] VISITED 0.0 km/h hazards False
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

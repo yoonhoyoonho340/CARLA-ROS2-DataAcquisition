@@ -1,0 +1,33 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 1588955137
+Encounter plan overtake 757 Movement(key='알파 1', gate=575, rate=16.8, delay=0.0, pause=0.0, trigger=None)
+A2 exit section 752 1067
+0 [160.3 -91.6] WAIT 0.0 km/h hazards False
+Audit dispatch 알파 1 3.36
+Actual movement 알파 1 3.44
+10 [175.6 -85.9] DRIVE 9.8 km/h hazards False
+LiDAR motion 2 10.64 at [ 200.5 -146.5] velocity [-0.8  1.5] junction [203. -56.]
+LiDAR direction overtake 10.64
+LiDAR LANE -> PULL at 19.92 shift 0.08 speed 2.7 m/s
+Hazards True 19.9
+20 [197.9 -70.3] PULL / HAZARDS 9.7 km/h hazards True
+LiDAR PULL -> HOLD at 25.84 shift 3.78 speed 0.01 m/s
+Section stop 25.84 [194.2 -55.5] HOLD yaw 96.4
+30 [194.2 -55.5] APPROACH SEEN 0.0 km/h hazards True
+LiDAR alongside overtake 35.6
+LiDAR edge pass overtake 37.04 shift 3.78
+Actual gate 알파 1 37.6
+40 [194.2 -55.5] CROSSING 0.0 km/h hazards True
+LiDAR passed overtake 42.72
+50 [194.2 -55.5] CHECK CLEAR 0.0 km/h hazards True
+LiDAR HOLD -> RETURN at 51.28 shift 3.78 speed 0.0 m/s
+LiDAR RETURN -> LANE at 57.36 shift 0.32 speed 3.92 m/s
+Hazards False 57.4
+60 [198.  -27.7] DRIVE 21.3 km/h hazards False
+Section complete 65.12 s stops 1
+Frame lag (LiDAR GNSS IMU display front right rear left) [((0, 0, 0, 1, 2, 2, 2, 2), 638), ((0, 0, 0, 2, 2, 2, 2, 2), 114), ((0, 0, 0, 1, 1, 2, 2, 2), 4), ((0, 0, 0, 1, 1, 1, 1, 1), 1)]
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

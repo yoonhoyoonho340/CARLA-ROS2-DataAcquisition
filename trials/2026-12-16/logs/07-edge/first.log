@@ -1,0 +1,54 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Delta inbound B
+Delta outbound B
+Encounter plan pause 2574 Movement(key='델타 3', gate=1210, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta entry section 2203 2816 pause
+알파 2 HOME 0.0
+알파 4 HOME 0.0
+0 [-136.8 -174.4] WAIT 0.0 km/h hazards False
+10 [-183.7 -147.1] DRIVE 40.5 km/h hazards False
+20 [-210.5  -68. ] DRIVE 22.1 km/h hazards False
+Audit dispatch 델타 3 20.96
+Actual movement 델타 3 21.04
+Ring 1 mean 24.8 middle 23.8 exit 21.5
+30 [-225.1  -24.8] DRIVE 14.6 km/h hazards False
+Delta inbound B
+Delta outbound B
+Delta edge approach D3 30.32 [-248.   -52.4]
+40 [-248.   -49.2] DRIVE 8.4 km/h hazards False
+Hazards True 41.9
+Section stop 42.16 [-248.  -52.] LANE
+50 [-248.  -52.] EDGE WAIT / HAZARDS 0.0 km/h hazards True
+LiDAR motion 1 57.04 at [-214.2  -23.3] velocity [-6.4  0.1] junction [-270.    -31.25]
+LiDAR LANE -> HOLD at 57.04 shift -0.01 speed 0.0 m/s
+Actual gate 델타 3 58.8
+60 [-248.  -52.] APPROACH SEEN 0.0 km/h hazards True
+70 [-248.  -52.] APPROACH SEEN 0.0 km/h hazards True
+델타 3 HOME 72.8
+LiDAR bay occupied 델타 3 74.08
+LiDAR stationary in stand 1 77.04 at [-275.5  -10.8]
+LiDAR HOLD -> RETURN at 77.04 shift -0.01 speed 0.0 m/s
+LiDAR RETURN -> LANE at 77.04 shift -0.01 speed 0.0 m/s
+Hazards False 77.1
+80 [-248.   -54.8] DRIVE 5.9 km/h hazards False
+90 [-262.3  -59.2] DRIVE 10.1 km/h hazards False
+100 [-263.   -23.8] DRIVE 9.8 km/h hazards False
+Section stop 105.68 [-263.   -11.2] LANE
+STOP 0 [-263.   -11.2] 105.7
+Hazards True 105.7
+Hazards False 108.7
+110 [-263.   -10.9] DRIVE 2.9 km/h hazards False
+Section complete 112.0 s stops 2
+Frame lag (LiDAR GNSS IMU display front right) [((0, 0, 0, 2, 2, 2), 1077), ((0, 0, 0, 1, 2, 2), 286), ((0, 0, 0, 1, 1, 1), 2), ((0, 0, 0, 1, 1, 2), 1)]
+Actual gates 1 planned 1
+LiDAR confirmed passages 0
+LiDAR completed yields 0
+Model contacts set() physical contacts 0
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 509, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 498, in main
+    raise RuntimeError('Encounter incomplete. Check actual gates and LiDAR observations.')
+RuntimeError: Encounter incomplete. Check actual gates and LiDAR observations.

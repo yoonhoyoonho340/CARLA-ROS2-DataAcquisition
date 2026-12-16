@@ -1,0 +1,43 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 2
+Delta inbound B
+Delta outbound B
+Encounter plan access 2574 Movement(key='델타 2', gate=1454, rate=32, delay=0.0, pause=0.0, trigger=None)
+Delta entry section 2203 2849 access
+알파 2 HOME 0.0
+알파 3 HOME 0.0
+델타 4 HOME 0.0
+델타 3 HOME 0.0
+0 [-136.8 -174.4] WAIT 0.0 km/h hazards False
+10 [-183.7 -147.1] DRIVE 40.5 km/h hazards False
+20 [-210.5  -68. ] DRIVE 22.1 km/h hazards False
+Audit dispatch 델타 2 20.96
+Actual movement 델타 2 21.04
+Ring 1 mean 24.8 middle 23.8 exit 21.5
+30 [-225.1  -24.8] DRIVE 14.6 km/h hazards False
+RGB + LiDAR stationary 델타 4 30.64
+RGB + LiDAR stationary 델타 3 33.12
+40 [-252.3  -40.6] DRIVE 7.8 km/h hazards False
+Section stop 41.68 [-253.6  -42.2] LANE
+50 [-253.6  -42.2] WAIT 0.0 km/h hazards False
+60 [-253.6  -42.2] WAIT 0.0 km/h hazards False
+LiDAR motion 3 64.64 at [-214.4  -23.4] velocity [-6.8 -1.4] junction [-270.    -31.25]
+LiDAR LANE -> HOLD at 64.64 shift -0.72 speed 0.0 m/s
+Hazards True 64.6
+Actual gate 델타 2 66.4
+70 [-253.6  -42.2] APPROACH SEEN 0.0 km/h hazards True
+LiDAR occupied 3 71.52
+델타 2 HOME 74.4
+LiDAR bay occupied 델타 2 76.0
+80 [-253.6  -42.2] CROSSING 0.0 km/h hazards True
+90 [-253.6  -42.2] CROSSING 0.0 km/h hazards True
+100 [-253.6  -42.2] CROSSING 0.0 km/h hazards True
+110 [-253.6  -42.2] CROSSING 0.0 km/h hazards True
+120 [-253.6  -42.2] CROSSING 0.0 km/h hazards True
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 473, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 357, in main
+    raise RuntimeError('Delta entry section timed out')
+RuntimeError: Delta entry section timed out

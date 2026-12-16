@@ -1,0 +1,33 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 2655757914 shared crossing window ends 26.2
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.2 -79.8] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+30 [252.3 -20.3] DRIVE 20.8 km/h hazards False
+40 [208.7 -36. ] DRIVE 14.6 km/h hazards False
+50 [208.  -91.1] DRIVE 20.8 km/h hazards False
+델타 3 D 58.2
+60 [ 209.9 -128. ] DRIVE 9.8 km/h hazards False
+델타 1 D 63.1
+STOP 0 [ 203.4 -133.3] 64.2 events {'알파 2': 0.0, '알파 4': 0.0, '알파 1': 0.0}
+Hazards True 64.2
+델타 2 D 65.5
+Hazards False 67.3
+70 [ 200.4 -132.8] DRIVE 9.5 km/h hazards False
+델타 4 D 70.9
+80 [ 197.2 -106. ] DRIVE 14.4 km/h hazards False
+90 [168.6 -98. ] DRIVE 9.8 km/h hazards False
+STOP 1 [160.7 -91.5] 95.2 events {'알파 2': 0.0, '알파 4': 0.0, '알파 1': 0.0}
+Hazards True 95.2
+Hazards False 98.2
+100 [160.7 -90.6] DRIVE 5.2 km/h hazards False
+110 [183.8 -87.2] DRIVE 12.8 km/h hazards False
+120 [198.  -48.2] DRIVE 20.8 km/h hazards False
+130 [198.    9.5] DRIVE 20.8 km/h hazards False
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 411, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 322, in main
+    raise RuntimeError((pos,error,[(h.other_actor.type_id,h.normal_impulse) for h in hits]))
+RuntimeError: (array([197.99999998,  23.82485579]), 0.08507963392522848, [('static.prop.mesh', <carla.libcarla.Vector3D object at 0x79ca85fecba0>)])

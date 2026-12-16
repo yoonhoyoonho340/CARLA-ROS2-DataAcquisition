@@ -1,0 +1,61 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Encounter plan head-on 413 Movement(key='알파 1', gate=575, rate=14.5, delay=0.0, pause=0.0, trigger=None)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.7 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+30 [254.7 -20.2] DRIVE 13.3 km/h hazards False
+40 [241.6 -21.6] DRIVE 3.4 km/h hazards False
+Audit dispatch 알파 1 44.0
+Actual movement 알파 1 44.08
+50 [232.4 -23.4] DRIVE 3.4 km/h hazards False
+60 [223.  -24.5] DRIVE 3.4 km/h hazards False
+LiDAR motion 1 68.96 at [200.9 -97.6] velocity [-2.3  1.9] junction [203. -91.]
+LiDAR occupied 1 68.96
+70 [208.2 -39.5] DRIVE 7.2 km/h hazards False
+LiDAR LANE -> PULL at 70.96 shift 0.07 speed 2.05 m/s
+Hazards True 71.0
+LiDAR PULL -> HOLD at 76.96 shift 3.81 speed 0.01 m/s
+LiDAR outgoing 1 77.84
+80 [211.8 -56.1] CHECK CLEAR 0.0 km/h hazards True
+Actual gate 알파 1 83.68
+LiDAR HOLD -> RETURN at 89.2 shift 3.81 speed 0.0 m/s
+90 [211.8 -56.1] RETURN / HAZARDS 0.2 km/h hazards True
+LiDAR RETURN -> LANE at 95.12 shift 0.35 speed 3.93 m/s
+Hazards False 95.1
+100 [197.4 -89.4] DRIVE 18.5 km/h hazards False
+110 [164.5 -97.2] DRIVE 9.4 km/h hazards False
+STOP 0 [160.8 -92. ] 113.4
+Hazards True 113.4
+Hazards False 116.5
+120 [161.9 -86.9] DRIVE 9.8 km/h hazards False
+130 [190.4 -84.3] DRIVE 16.6 km/h hazards False
+140 [198.  -54.2] DRIVE 15.8 km/h hazards False
+150 [198.    2.4] DRIVE 20.7 km/h hazards False
+160 [184.8  44.5] DRIVE 14.6 km/h hazards False
+170 [160.8  47.8] DRIVE 4.5 km/h hazards False
+알파 1 D 170.6
+STOP 1 [160.7  48.2] 170.6
+Hazards True 170.6
+Hazards False 173.7
+180 [168.5  56.1] DRIVE 9.5 km/h hazards False
+190 [202.5  43.3] DRIVE 18.5 km/h hazards False
+200 [209.1  -7. ] DRIVE 14.9 km/h hazards False
+210 [253.7 -16.7] DRIVE 20.8 km/h hazards False
+220 [301.7 -41.3] DRIVE 20.8 km/h hazards False
+230 [343.  -76.4] DRIVE 21.0 km/h hazards False
+STOP 2 [377.7 -82.2] 239.0
+240 [377.7 -82.2] VISITED 0.0 km/h hazards False
+250 [377.7 -82.2] VISITED 0.0 km/h hazards False
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 362, in <module>
+    
+  File "$PROJECT/tools/preview_alpha_visit.py", line 348, in main
+    guard.perception.delta_arrivals!=set(traffic.movements)):
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: No confirmed stationary edge pass for requested direction

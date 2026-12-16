@@ -1,0 +1,52 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 2655757914 shared crossing window ends 26.2
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+30 [252.3 -20.3] DRIVE 20.8 km/h hazards False
+40 [208.7 -36. ] DRIVE 14.6 km/h hazards False
+50 [208.  -91.1] DRIVE 20.8 km/h hazards False
+델타 3 D 58.2
+LiDAR returns 63 range 38.4 span 9.2 closing False room 0.0 at 59.2
+LiDAR returns 76 range 36.9 span 9.6 closing False room 0.0 at 60.0
+60 [ 209.9 -128. ] DRIVE 9.8 km/h hazards False
+델타 1 D 63.1
+STOP 0 [ 203.4 -133.3] 64.2 events {'알파 4': 0.0, '알파 1': 0.0, '알파 2': 0.0}
+Hazards True 64.2
+델타 2 D 65.5
+Hazards False 67.3
+70 [ 200.4 -132.8] DRIVE 9.5 km/h hazards False
+델타 4 D 70.9
+80 [ 197.2 -106. ] DRIVE 14.3 km/h hazards False
+LiDAR returns 15 range 50.5 span 0.9 closing False room 7.4 at 85.6
+90 [168.6 -98. ] DRIVE 9.8 km/h hazards False
+LiDAR returns 55 range 37.2 span 4.8 closing False room 6.7 at 90.4
+LiDAR returns 79 range 35.9 span 9.6 closing False room 6.6 at 91.2
+STOP 1 [160.7 -91.5] 95.2 events {'알파 4': 0.0, '알파 1': 0.0, '알파 2': 0.0}
+Hazards True 95.2
+Hazards False 98.2
+100 [160.7 -90.6] DRIVE 5.5 km/h hazards False
+110 [183.9 -87.2] DRIVE 12.8 km/h hazards False
+120 [198.  -47.9] DRIVE 20.8 km/h hazards False
+130 [198.    9.8] DRIVE 20.8 km/h hazards False
+140 [198.   65.8] DRIVE 15.3 km/h hazards False
+LiDAR returns 54 range 38.5 span 4.5 closing False room 0.0 at 145.6
+LiDAR returns 67 range 38.0 span 9.8 closing False room 0.0 at 146.4
+LiDAR returns 62 range 34.7 span 5.3 closing False room 0.0 at 147.2
+150 [201.7  91.1] DRIVE 5.8 km/h hazards False
+STOP 2 [202.7  91.3] 151.0 events {'알파 4': 0.0, '알파 1': 0.0, '알파 2': 0.0}
+Hazards True 151.0
+Hazards False 154.1
+160 [210.4  84.1] DRIVE 9.8 km/h hazards False
+170 [208.  48.] DRIVE 21.8 km/h hazards False
+180 [209.1  -7.2] DRIVE 14.4 km/h hazards False
+190 [253.3 -16.7] DRIVE 20.7 km/h hazards False
+200 [301.6 -41.2] DRIVE 20.7 km/h hazards False
+210 [342.6 -76.3] DRIVE 21.3 km/h hazards False
+알파 3 D 217.0
+STOP 3 [377.7 -82.2] 219.1 events {'알파 4': 0.0, '알파 1': 0.0, '알파 2': 0.0}
+220 [377.7 -82.2] VISITED 0.0 km/h hazards False
+230 [377.7 -82.2] VISITED 0.0 km/h hazards False
+LiDAR completed yields 0
+Model contacts {'알파 3'} physical contacts 0

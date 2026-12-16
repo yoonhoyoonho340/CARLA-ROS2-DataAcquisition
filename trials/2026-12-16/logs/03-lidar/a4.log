@@ -1,0 +1,43 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Encounter plan rear 795 Movement(key='알파 3', gate=385, rate=20.0, delay=0.0, pause=0.0)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.8 -79.9] DRIVE 20.7 km/h hazards False
+20 [300.4 -45.6] DRIVE 20.7 km/h hazards False
+30 [255.1 -20.1] DRIVE 13.7 km/h hazards False
+40 [241.7 -21.6] DRIVE 3.4 km/h hazards False
+50 [232.5 -23.4] DRIVE 3.4 km/h hazards False
+60 [223.2 -24.3] DRIVE 3.4 km/h hazards False
+70 [200.4 -11.4] DRIVE 17.8 km/h hazards False
+80 [198.   43.5] DRIVE 20.8 km/h hazards False
+90 [195.6  83.2] DRIVE 9.8 km/h hazards False
+STOP 0 [202.2  91.2] 95.1
+Hazards True 95.1
+Hazards False 98.2
+100 [203.2  91.3] DRIVE 5.7 km/h hazards False
+Audit dispatch 알파 3 100.64
+Actual movement 알파 3 100.72
+LiDAR motion 2 107.52 at [150.3  49.1] velocity [ 1.8 -0.1] junction [203.  49.]
+LiDAR LANE -> HOLD at 107.52 shift 0.07 speed 2.72 m/s
+Hazards True 107.5
+110 [209.3  75. ] APPROACH SEEN 0.0 km/h hazards True
+LiDAR occupied 2 117.28
+Actual gate 알파 3 119.92
+120 [209.3  75. ] CROSSING 0.0 km/h hazards True
+LiDAR outgoing 2 124.0
+LiDAR HOLD -> RETURN at 125.04 shift 0.07 speed 0.0 m/s
+LiDAR RETURN -> LANE at 125.04 shift 0.07 speed 0.0 m/s
+Hazards False 125.1
+130 [208.1  64.3] DRIVE 14.7 km/h hazards False
+140 [208.    9.2] DRIVE 20.7 km/h hazards False
+150 [234.9 -17.7] DRIVE 21.1 km/h hazards False
+160 [289.7 -27.1] DRIVE 20.7 km/h hazards False
+170 [326.2 -71.1] DRIVE 20.7 km/h hazards False
+180 [374.4 -81.6] DRIVE 9.1 km/h hazards False
+STOP 1 [377.6 -82.2] 182.2
+190 [377.6 -82.2] VISITED 0.0 km/h hazards False
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

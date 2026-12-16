@@ -1,0 +1,65 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Delta inbound B
+Delta outbound I
+Historical Delta traffic ('델타 2', 2825, 20.0) Movement(key='델타 2', gate=251, rate=20.0, delay=0.0, pause=0.0)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.7 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+30 [254.7 -20.2] DRIVE 13.3 km/h hazards False
+40 [241.6 -21.6] DRIVE 3.4 km/h hazards False
+50 [232.4 -23.4] DRIVE 3.4 km/h hazards False
+60 [223.  -24.5] DRIVE 3.4 km/h hazards False
+70 [208.  -42.1] DRIVE 17.2 km/h hazards False
+80 [218.9 -86.6] DRIVE 14.3 km/h hazards False
+90 [ 281.3 -112.7] DRIVE 36.5 km/h hazards False
+100 [ 289.5 -213.8] DRIVE 36.6 km/h hazards False
+110 [ 205.9 -249.6] DRIVE 40.2 km/h hazards False
+120 [  97.1 -232.4] DRIVE 40.2 km/h hazards False
+130 [ -12.2 -211.7] DRIVE 40.2 km/h hazards False
+140 [-119.4 -180.2] DRIVE 40.2 km/h hazards False
+150 [-207.8 -117.1] DRIVE 40.0 km/h hazards False
+Ring 1 mean 36.3 middle 39.2 exit 21.5
+160 [-210.5  -38.1] DRIVE 20.0 km/h hazards False
+170 [-248.6  -25.8] DRIVE 14.1 km/h hazards False
+180 [-269.5  -11.9] DRIVE 4.5 km/h hazards False
+STOP 0 [-269.6  -11.4] 180.7
+Hazards True 180.7
+Hazards False 183.8
+Audit dispatch 델타 2 186.24
+Actual movement 델타 2 186.32
+LiDAR motion 7 187.04 at [-294.5  -28.7] velocity [2.4 0.1] junction [-245.  -21.]
+LiDAR LANE -> HOLD at 187.04 shift -0.05 speed 2.77 m/s
+Hazards True 187.0
+190 [-270.    -6.4] APPROACH SEEN 0.0 km/h hazards True
+LiDAR occupied 7 196.4
+Actual gate 델타 2 198.8
+200 [-270.    -6.4] CROSSING 0.0 km/h hazards True
+LiDAR outgoing 7 204.4
+LiDAR HOLD -> RETURN at 205.44 shift -0.03 speed 0.0 m/s
+LiDAR RETURN -> LANE at 205.44 shift -0.03 speed 0.0 m/s
+Hazards False 205.5
+210 [-270.     1.5] DRIVE 9.8 km/h hazards False
+STOP 1 [-270.    9.] 213.8
+Hazards True 213.8
+Hazards False 216.9
+LiDAR motion 10 219.28 at [-295.5    9.8] velocity [ 3.9 -0. ] junction [-270.      9.75]
+LiDAR LANE -> HOLD at 219.28 shift -0.08 speed 2.29 m/s
+Hazards True 219.3
+220 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+230 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+240 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+250 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+260 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+270 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+280 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+델타 2 D 283.4
+290 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+300 [-269.8   11.6] APPROACH SEEN 0.0 km/h hazards True
+Traceback (most recent call last):
+  File "<run>/replay_delta.py", line 16, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 213, in main
+    clock.tick(30)
+KeyboardInterrupt

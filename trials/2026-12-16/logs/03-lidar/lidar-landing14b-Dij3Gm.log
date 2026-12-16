@@ -1,0 +1,94 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 60556223
+Delta inbound I
+Delta outbound I
+Encounter plan delayed 397 Movement(key='알파 4', gate=974, rate=32, delay=5.0, pause=0.0)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+알파 1 HOME 29.7
+30 [254.7 -20.2] DRIVE 13.3 km/h hazards False
+델타 4 HOME 30.3
+델타 1 HOME 32.7
+Audit dispatch 알파 4 37.2
+40 [241.6 -21.6] DRIVE 3.4 km/h hazards False
+Actual movement 알파 4 42.24
+50 [232.4 -23.4] DRIVE 3.4 km/h hazards False
+60 [223.  -24.5] DRIVE 3.4 km/h hazards False
+LiDAR motion 1 66.48 at [160.3 -21. ] velocity [ 3.8 -0. ] junction [203. -21.]
+LiDAR LANE -> HOLD at 66.48 shift 0.32 speed 4.02 m/s
+Hazards True 66.5
+70 [212.5 -29.3] APPROACH SEEN 0.0 km/h hazards True
+LiDAR occupied 1 71.04
+Actual gate 알파 4 72.64
+LiDAR outgoing 1 75.2
+LiDAR HOLD -> RETURN at 76.24 shift 0.3 speed 0.0 m/s
+LiDAR RETURN -> LANE at 76.24 shift 0.3 speed 0.0 m/s
+Hazards False 76.3
+80 [209.2 -34.8] DRIVE 14.4 km/h hazards False
+90 [208.  -89.1] DRIVE 20.7 km/h hazards False
+알파 4 HOME 92.2
+LiDAR bay occupied 알파 1 93.68
+100 [ 210.2 -126.9] DRIVE 9.8 km/h hazards False
+STOP 0 [ 203.6 -133.2] 104.6
+Hazards True 104.6
+Hazards False 107.6
+110 [ 201.4 -133.1] DRIVE 8.3 km/h hazards False
+120 [ 197.9 -107.6] DRIVE 14.0 km/h hazards False
+130 [198.  -52.9] DRIVE 20.8 km/h hazards False
+140 [198.    4.9] DRIVE 20.8 km/h hazards False
+150 [198.   61.8] DRIVE 18.0 km/h hazards False
+LiDAR bay occupied 알파 4 152.48
+160 [199.6  90.4] DRIVE 8.9 km/h hazards False
+STOP 1 [202.3  91.2] 162.0
+Hazards True 162.0
+Hazards False 165.0
+170 [209.7  87. ] DRIVE 9.8 km/h hazards False
+180 [213.8  56.3] DRIVE 15.0 km/h hazards False
+190 [269.9  65.8] DRIVE 32.3 km/h hazards False
+200 [289.3 159.2] DRIVE 34.3 km/h hazards False
+210 [197.5 215.9] DRIVE 40.2 km/h hazards False
+220 [ 86.5 205.8] DRIVE 40.2 km/h hazards False
+230 [-24.  191.4] DRIVE 40.2 km/h hazards False
+240 [-130.1  157.6] DRIVE 40.2 km/h hazards False
+250 [-201.5   75.7] DRIVE 40.1 km/h hazards False
+Ring 1 mean 36.8 middle 39.9 exit 21.5
+260 [-203.3   -3.3] DRIVE 20.6 km/h hazards False
+LiDAR bay occupied 델타 1 268.64
+270 [-242.8  -26.4] DRIVE 14.2 km/h hazards False
+280 [-251.9  -60.7] DRIVE 10.9 km/h hazards False
+STOP 2 [-263.1  -52.4] 289.2
+Hazards True 289.2
+290 [-263.1  -52.4] PICK UP / HAZARDS 0.0 km/h hazards True
+Hazards False 292.2
+LiDAR bay occupied 델타 4 297.52
+300 [-263.   -35.6] DRIVE 9.8 km/h hazards False
+310 [-263.    -5.1] DRIVE 9.8 km/h hazards False
+STOP 3 [-263.     9.2] 316.3
+Hazards True 316.3
+Hazards False 319.4
+320 [-263.     9.2] DRIVE 0.3 km/h hazards False
+330 [-251.    17.5] DRIVE 10.5 km/h hazards False
+340 [-242.   -15.8] DRIVE 12.2 km/h hazards False
+350 [-209.9    2.2] DRIVE 18.9 km/h hazards False
+360 [-203.5   80.4] DRIVE 40.0 km/h hazards False
+370 [-130.8  161.3] DRIVE 40.2 km/h hazards False
+380 [-24.5 194.9] DRIVE 40.2 km/h hazards False
+390 [ 86.  209.3] DRIVE 40.2 km/h hazards False
+400 [197.  219.4] DRIVE 40.2 km/h hazards False
+410 [290.6 163.3] DRIVE 40.2 km/h hazards False
+420 [275.9  65.7] DRIVE 36.5 km/h hazards False
+Ring 2 mean 37.1 middle 40.1 exit 21.6
+430 [213.5  41.6] DRIVE 14.6 km/h hazards False
+440 [208.8  -6.2] DRIVE 15.1 km/h hazards False
+450 [252.  -16.8] DRIVE 20.7 km/h hazards False
+460 [300.8 -40.1] DRIVE 20.7 km/h hazards False
+470 [341.3 -76.1] DRIVE 22.0 km/h hazards False
+STOP 4 [377.5 -82.1] 479.3
+480 [377.5 -82.1] VISITED 0.0 km/h hazards False
+490 [377.5 -82.1] VISITED 0.0 km/h hazards False
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

@@ -1,0 +1,5 @@
+trace frames mismatches first_brake_s(live_replay / front+right / lidar_only)
+hangarA1 343 0 - / - / -
+hangarA2 333 0 - / - / -
+hangarD1 610 0 - / - / -
+hangarD2 601 0 - / - / -

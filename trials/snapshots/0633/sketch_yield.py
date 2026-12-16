@@ -1,0 +1,111 @@
+"""Raw 360-degree LiDAR obstacle yielding on the flat Sketch Town map."""
+from sketch_lidar import Perception
+import math
+import numpy as np
+import carla
+
+
+def shoulders(town, route, headings):
+    # Navigation data only. Require a continuous, paved right shoulder.
+    margins = np.zeros(len(route))
+    for i, (x,y) in enumerate(route):
+        wp = town.get_waypoint(carla.Location(x=x,y=y),project_to_road=False)
+        if not wp or wp.is_junction or wp.lane_width < 7:
+            continue
+        side = wp.get_right_lane()
+        if not side or side.lane_type != carla.LaneType.Shoulder:
+            continue
+        a = headings[i]
+        q = wp.transform.location
+        # The standalone mesh interpolates between section endpoints on
+        # straight roads. Interior polynomial bulges may have no pavement.
+        # Use the narrowest section width and the route-to-centre distance.
+        offset = (q.y-y)*math.cos(a)-(q.x-x)*math.sin(a)
+        margins[i] = wp.lane_width/2 + side.lane_width + offset
+    paved = np.flatnonzero(margins)
+    for part in np.split(paved,np.flatnonzero(np.diff(paved)>1)+1):
+        if len(part):
+            margins[part] = max(0.,min(margins[part])-2.05)
+    return margins
+
+
+class Yield:
+    def __init__(self, margins, route, bays):
+        self.margins = np.asarray(margins)
+        self.perception = Perception(route,bays)
+        self.state = 'LANE'
+        self.offset = self.goal = 0.
+        self.clear_since = None
+        self.points = np.empty((0,2))
+        self.cycles = 0
+        self.status = ''
+
+    @property
+    def observations(self):
+        return self.perception.passages
+
+    def change(self, new, t, shift, speed):
+        print('LiDAR',self.state,'->',new,'at',round(t,2),'shift',round(shift,2),
+              'speed',round(speed,2),'m/s',flush=True)
+        self.state = new
+
+    def update(self, scan, pos, yaw, center, heading, index, speed, t):
+        # No semantic labels, scene handles, scenario times or actor transforms.
+        raw = np.frombuffer(scan.raw_data, np.float32).reshape(-1,4)
+        xy = raw[(raw[:,2]>-1.75)&(raw[:,2]<1.1),:2]
+        xy = xy[(abs(xy[:,0])>2.65)|(abs(xy[:,1])>1.15)]
+        self.points = xy
+        f = np.array([math.cos(heading), math.sin(heading)])
+        n = np.array([-f[1], f[0]])
+        shift = float((pos-center)@n)
+        a = yaw-heading
+        x,y = (xy @ np.array([[math.cos(a),math.sin(a)],[-math.sin(a),math.cos(a)]])).T
+        y += shift
+        cloud = pos + x[:,None]*f + (y-shift)[:,None]*n
+        active = self.perception.update(cloud,index,t)
+        self.status = 'CROSSING' if any(tr.occupied for tr in active) else 'APPROACH SEEN'
+        if active and self.state in ('LANE','RETURN'):
+            self.clear_since = None
+            room = self.margins[index:index+70]
+            # Pull over only if there is sufficient road before the conflict.
+            gap = min(np.linalg.norm(pos-tr.zone) for tr in active)
+            if (self.state=='LANE' and gap>36 and len(room)==70 and min(room)>3.5
+                    and not np.any((x>-4)&(x<28)&(y>1)&(y<12))):
+                self.goal = min(4.,min(room))
+                self.change('PULL',t,shift,speed)
+            else:
+                self.change('HOLD',t,shift,speed)
+        cap,brake = math.inf,False
+        if self.state=='PULL':
+            self.offset = min(self.goal,self.offset+.135)
+            cap = 3.75
+            if shift>=self.goal-.25:
+                brake = True
+                if speed<.1:
+                    self.change('HOLD',t,shift,speed)
+        if self.state=='HOLD':
+            brake = True
+            if not active:
+                self.status = 'CHECK CLEAR'
+            busy = np.any((x>-6)&(x<32)&(y>-10)&(y<shift+2))
+            if active or busy:
+                self.clear_since = None
+            elif self.clear_since is None:
+                self.clear_since = t
+            elif t-self.clear_since>1.:
+                self.change('RETURN',t,shift,speed)
+        if self.state=='RETURN':
+            self.offset = max(0.,self.offset-min(.15,speed*.08*.54))
+            cap = 4.6
+            if self.offset==0 and abs(shift)<.35:
+                self.change('LANE',t,shift,speed)
+                self.cycles += 1
+        # Check the swept path as well as the immediate front of the car.
+        target = shift + np.clip(x/13,0,1)*(self.goal-shift if self.state=='PULL'
+                                             else -shift if self.state=='RETURN' else 0.)
+        risk = (x>0)&(abs(y-target)<1.7)
+        if np.any(risk):
+            gap = min(x[risk])-2.6
+            cap = min(cap,math.sqrt(4*max(0.,gap-3)))
+            brake |= gap < 3.2+speed**2/9
+        return brake,cap

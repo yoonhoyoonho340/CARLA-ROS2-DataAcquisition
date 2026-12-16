@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 6, in <module>
+    from sketch_traffic import Traffic
+  File "$PROJECT/tools/sketch_traffic.py", line 7, in <module>
+    from collision_avoidance_system.sketch_exhibit import draw_exhibit
+ModuleNotFoundError: No module named 'collision_avoidance_system'

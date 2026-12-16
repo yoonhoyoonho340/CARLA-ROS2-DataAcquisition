@@ -1,0 +1,96 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 750354664 shared crossing window ends 48.3
+Apron departure 델타 3 no detour
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+30 [252.3 -20.3] DRIVE 20.8 km/h hazards False
+40 [208.7 -36.1] DRIVE 15.0 km/h hazards False
+50 [213.9 -84. ] DRIVE 14.7 km/h hazards False
+60 [ 262.9 -100.8] DRIVE 20.7 km/h hazards False
+70 [ 293.5 -143.4] DRIVE 20.8 km/h hazards False
+80 [ 292.  -200.7] DRIVE 20.7 km/h hazards False
+90 [ 262.5 -241.2] DRIVE 20.9 km/h hazards False
+100 [ 205.5 -249.6] DRIVE 20.8 km/h hazards False
+110 [ 148.1 -248.9] DRIVE 20.8 km/h hazards False
+120 [  93.2 -231. ] DRIVE 20.8 km/h hazards False
+130 [  37. -219.] DRIVE 20.8 km/h hazards False
+140 [ -19.9 -209.9] DRIVE 20.8 km/h hazards False
+150 [ -75.4 -193.8] DRIVE 20.8 km/h hazards False
+160 [-130.5 -176.7] DRIVE 20.8 km/h hazards False
+170 [-181.  -149.3] DRIVE 20.8 km/h hazards False
+180 [-211.7 -102.1] DRIVE 20.8 km/h hazards False
+190 [-209.9  -44.6] DRIVE 19.5 km/h hazards False
+200 [-241.6  -26.2] DRIVE 13.6 km/h hazards False
+LiDAR returns 16 range 46.5 span 21.4 closing False room 5.4 at 200.8
+LiDAR returns 18 range 49.9 span 4.5 closing False room 5.4 at 201.6
+210 [-249.1  -65.8] DRIVE 16.9 km/h hazards False
+LiDAR returns 45 range 38.4 span 2.9 closing False room 0.0 at 216.0
+LiDAR returns 94 range 34.4 span 7.8 closing False room 0.0 at 216.8
+LiDAR returns 167 range 31.8 span 22.8 closing False room 0.0 at 217.6
+LiDAR returns 93 range 26.9 span 1.5 closing False room 0.0 at 218.4
+220 [-269.9  -65.7] DRIVE 14.2 km/h hazards False
+230 [-270.   -35.3] DRIVE 9.1 km/h hazards False
+STOP 0 [-270.  -32.] 232.2 events {'델타 2': 0.0, '델타 4': 0.0}
+Hazards True 232.2
+Hazards False 235.3
+Departure 델타 3 237.76
+Planned crossing ahead [-270.  -12.]
+Hazards True 239.2
+LiDAR LANE -> HOLD at 239.44 shift 0.01 speed 0.0 m/s
+LiDAR returns 30 range 15.8 span 0.3 closing False room 0.0 at 240.0
+240 [-270.   -26.9] WAIT FOR CROSSING 0.0 km/h hazards True
+LiDAR crossing approach 240.64 hits 182
+LiDAR returns 130 range 15.8 span 3.3 closing False room 0.0 at 240.8
+LiDAR returns 278 range 15.1 span 6.4 closing False room 0.0 at 241.6
+LiDAR returns 448 range 13.2 span 9.4 closing False room 0.0 at 242.4
+LiDAR returns 684 range 11.8 span 12.3 closing False room 0.0 at 243.2
+LiDAR returns 820 range 11.6 span 13.3 closing False room 0.0 at 244.0
+LiDAR crossing occupied 244.32 hits 407
+LiDAR returns 901 range 11.0 span 13.2 closing False room 0.0 at 244.8
+LiDAR returns 1004 range 10.8 span 13.1 closing False room 0.0 at 245.6
+LiDAR returns 990 range 10.5 span 12.9 closing False room 0.0 at 246.4
+LiDAR returns 864 range 9.7 span 11.9 closing False room 0.0 at 247.2
+LiDAR crossing outgoing 247.92 hits 344
+LiDAR returns 651 range 8.9 span 8.7 closing False room 0.0 at 248.0
+LiDAR returns 447 range 8.2 span 5.9 closing False room 0.0 at 248.8
+LiDAR returns 202 range 11.1 span 3.1 closing False room 0.0 at 249.6
+250 [-270.   -26.9] CHECK CLEAR 0.0 km/h hazards True
+LiDAR returns 34 range 10.8 span 0.3 closing False room 0.0 at 250.4
+LiDAR HOLD -> RETURN at 251.52 shift 0.01 speed 0.0 m/s
+LiDAR RETURN -> LANE at 251.52 shift 0.01 speed 0.0 m/s
+Hazards False 251.6
+260 [-270.    -8.4] DRIVE 9.8 km/h hazards False
+STOP 1 [-270.     9.2] 267.5 events {'델타 2': 0.0, '델타 4': 0.0}
+Hazards True 267.5
+270 [-270.     9.2] DROP OFF / HAZARDS 0.0 km/h hazards True
+Hazards False 270.6
+280 [-267.9   30.2] DRIVE 9.8 km/h hazards False
+290 [-249.    15.9] DRIVE 19.1 km/h hazards False
+300 [-233.5  -16.8] DRIVE 18.4 km/h hazards False
+310 [-209.6   12.5] DRIVE 20.9 km/h hazards False
+320 [-207.4   69.5] DRIVE 20.7 km/h hazards False
+330 [-181.8  120.7] DRIVE 20.7 km/h hazards False
+델타 3 D 333.5
+340 [-138.1  157.3] DRIVE 20.7 km/h hazards False
+350 [-85.1 179.4] DRIVE 20.7 km/h hazards False
+360 [-29.5 193.7] DRIVE 20.7 km/h hazards False
+370 [ 26.9 205.1] DRIVE 20.7 km/h hazards False
+380 [ 84.1 209.3] DRIVE 20.7 km/h hazards False
+390 [141.1 216.4] DRIVE 20.7 km/h hazards False
+400 [198.3 219.2] DRIVE 20.7 km/h hazards False
+410 [251.4 198.4] DRIVE 20.7 km/h hazards False
+420 [293.2 159.6] DRIVE 20.7 km/h hazards False
+430 [298.4 104.5] DRIVE 20.7 km/h hazards False
+440 [266.3  59.6] DRIVE 20.7 km/h hazards False
+450 [215.4  43. ] DRIVE 14.4 km/h hazards False
+460 [208.4  -4.4] DRIVE 16.8 km/h hazards False
+470 [249.2 -17. ] DRIVE 20.8 km/h hazards False
+480 [299.3 -38. ] DRIVE 20.8 km/h hazards False
+490 [339.4 -75.8] DRIVE 20.5 km/h hazards False
+STOP 2 [377.7 -82.2] 499.8 events {'델타 2': 0.0, '델타 4': 0.0}
+500 [377.7 -82.2] VISITED 0.0 km/h hazards False
+510 [377.7 -82.2] VISITED 0.0 km/h hazards False
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

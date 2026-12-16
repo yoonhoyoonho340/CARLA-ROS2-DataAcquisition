@@ -1,0 +1,19 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 1588955137
+Delta inbound B
+Delta outbound B
+A2 exit section 5296 5603
+알파 3 HOME 0.0
+알파 1 HOME 0.0
+알파 2 HOME 0.0
+델타 2 HOME 0.0
+0 [160.7 -88.4] WAIT 0.0 km/h hazards False
+10 [178.3 -86.6] DRIVE 10.0 km/h hazards False
+20 [198.  -64.7] DRIVE 9.8 km/h hazards False
+30 [198.  -17.1] DRIVE 20.8 km/h hazards False
+Section complete 33.36 s stops 0
+Actual gates 0 planned 0
+LiDAR confirmed passages 0
+LiDAR completed yields 0
+Model contacts set() physical contacts 0

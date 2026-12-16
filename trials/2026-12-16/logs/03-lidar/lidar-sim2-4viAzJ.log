@@ -1,0 +1,25 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Encounter plan simultaneous 397 Movement(key='알파 4', gate=735, rate=26.0, delay=0.0, pause=0.0) Movement(key='알파 1', gate=735, rate=19.721362229102166, delay=0.0, pause=0.0)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.7 km/h hazards False
+20 [300.3 -45.5] DRIVE 20.7 km/h hazards False
+30 [252.8 -20.3] DRIVE 20.7 km/h hazards False
+Audit dispatch 알파 4 31.6
+Audit dispatch 알파 1 31.6
+Actual movement 알파 4 31.68
+Actual movement 알파 1 31.68
+40 [208.8 -35.7] DRIVE 15.0 km/h hazards False
+LiDAR motion 2 46.72 at [ 202.9 -110.8] velocity [-0.3  2.1] junction [203. -91.]
+LiDAR LANE -> HOLD at 46.72 shift -0.04 speed 5.38 m/s
+Hazards True 46.7
+LiDAR motion 8 48.24 at [ 203.7 -105.5] velocity [0.9 3.6] junction [203. -91.]
+LiDAR occupied 8 48.4
+50 [207.9 -72. ] CROSSING 0.0 km/h hazards True
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 352, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 266, in main
+    raise RuntimeError((pos,error,[(h.other_actor.type_id,h.normal_impulse) for h in hits]))
+RuntimeError: (array([207.95504759, -72.01274105]), 0.19397969354696815, [('static.prop.creasedbox02', <carla.libcarla.Vector3D object at 0x749513397530>)])

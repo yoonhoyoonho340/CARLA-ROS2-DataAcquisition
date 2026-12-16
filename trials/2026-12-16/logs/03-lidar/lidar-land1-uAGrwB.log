@@ -1,0 +1,40 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Encounter plan pause 397 Movement(key='알파 2', gate=855, rate=32, delay=0.0, pause=6.0)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.7 km/h hazards False
+20 [300.3 -45.5] DRIVE 20.7 km/h hazards False
+30 [255.  -20.2] DRIVE 13.5 km/h hazards False
+Audit dispatch 알파 2 37.28
+Actual movement 알파 2 37.36
+40 [241.7 -21.6] DRIVE 3.4 km/h hazards False
+50 [232.4 -23.4] DRIVE 3.4 km/h hazards False
+LiDAR motion 2 59.84 at [175.3 -21.3] velocity [ 3.1 -0.3] junction [203. -21.]
+LiDAR LANE -> HOLD at 59.84 shift 0.01 speed 0.94 m/s
+Hazards True 59.8
+60 [223.3 -24.5] APPROACH SEEN 0.0 km/h hazards True
+LiDAR motion 3 61.44 at [184.9 -21.1] velocity [ 2.4 -0. ] junction [203. -21.]
+LiDAR occupied 3 62.08
+Actual gate 알파 2 64.0
+70 [223.3 -24.5] CROSSING 0.0 km/h hazards True
+LiDAR outgoing 3 72.48
+LiDAR motion 4 77.84 at [203.1 -72.4] velocity [-2.8 -5.3] junction [203. -91.]
+LiDAR occupied 4 78.4
+80 [223.3 -24.5] CROSSING 0.0 km/h hazards True
+알파 2 HOME 88.6
+90 [223.3 -24.5] CROSSING 0.0 km/h hazards True
+100 [223.3 -24.5] CROSSING 0.0 km/h hazards True
+110 [223.3 -24.5] CROSSING 0.0 km/h hazards True
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 356, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 216, in main
+    scan = scans.get(timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/queue.py", line 180, in get
+    self.not_empty.wait(remaining)
+  File "/usr/lib/python3.12/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

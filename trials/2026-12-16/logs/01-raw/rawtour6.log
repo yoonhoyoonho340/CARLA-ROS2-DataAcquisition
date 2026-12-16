@@ -1,0 +1,71 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 2655757914 shared crossing window ends 26.2
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+Departure 델타 3 2.72
+Departure 델타 1 9.92
+10 [342.7 -79.9] DRIVE 20.8 km/h hazards False
+Departure 델타 2 17.12
+20 [300.3 -45.5] DRIVE 20.7 km/h hazards False
+Departure 델타 4 24.56
+30 [252.7 -20.3] DRIVE 20.7 km/h hazards False
+40 [208.8 -35.6] DRIVE 14.6 km/h hazards False
+50 [208.  -90.3] DRIVE 20.7 km/h hazards False
+델타 3 D 58.2
+LiDAR returns 40 range 38.5 span 7.0 closing False room 0.0 at 59.2
+LiDAR returns 49 range 37.5 span 10.1 closing False room 0.0 at 60.0
+60 [ 210.  -127.6] DRIVE 9.8 km/h hazards False
+LiDAR returns 25 range 33.2 span 1.8 closing False room 0.0 at 60.8
+델타 1 D 63.1
+STOP 0 [ 203.4 -133.3] 64.4 events {'알파 4': 0.0, '알파 1': 0.0, '알파 2': 0.0}
+Hazards True 64.4
+델타 2 D 65.5
+Hazards False 67.4
+70 [ 200.8 -132.9] DRIVE 9.2 km/h hazards False
+델타 4 D 70.9
+80 [ 197.4 -106.6] DRIVE 14.3 km/h hazards False
+90 [169. -98.] DRIVE 9.8 km/h hazards False
+LiDAR returns 21 range 37.0 span 3.2 closing False room 5.5 at 90.4
+LiDAR returns 49 range 36.9 span 9.8 closing False room 5.5 at 91.2
+STOP 1 [160.7 -91.5] 95.4 events {'알파 4': 0.0, '알파 1': 0.0, '알파 2': 0.0}
+Hazards True 95.4
+Hazards False 98.4
+100 [160.7 -90.9] DRIVE 4.4 km/h hazards False
+Departure 알파 3 103.52
+Planned crossing ahead [198.  -18.3]
+110 [183.3 -87.2] DRIVE 12.5 km/h hazards False
+LiDAR LANE -> PULL at 117.76 shift -0.02 speed 5.88 m/s
+Hazards True 117.8
+LiDAR returns 142 range 44.0 span 25.9 closing False room 4.0 at 118.4
+120 [196.8 -56.2] PULL / HAZARDS 11.7 km/h hazards True
+LiDAR returns 97 range 45.8 span 18.5 closing False room 4.0 at 123.2
+LiDAR PULL -> HOLD at 123.44 shift 3.79 speed 0.01 m/s
+130 [194.2 -46.8] WAIT FOR CROSSING 0.0 km/h hazards True
+LiDAR returns 22 range 44.8 span 2.6 closing False room 4.0 at 138.4
+LiDAR returns 38 range 42.0 span 8.7 closing True room 4.0 at 139.2
+LiDAR crossing approach 139.28 hits 8
+LiDAR returns 43 range 39.2 span 9.9 closing True room 4.0 at 140.0
+140 [194.2 -46.8] APPROACH SEEN 0.0 km/h hazards True
+LiDAR returns 51 range 36.6 span 10.2 closing True room 4.0 at 140.8
+LiDAR crossing occupied 141.28 hits 11
+LiDAR returns 54 range 33.8 span 9.9 closing True room 4.0 at 141.6
+LiDAR returns 29 range 31.3 span 9.9 closing True room 4.0 at 142.4
+LiDAR returns 41 range 28.8 span 5.1 closing True room 4.0 at 143.2
+LiDAR returns 94 range 26.6 span 9.2 closing True room 4.0 at 144.0
+LiDAR returns 149 range 25.2 span 10.2 closing True room 4.0 at 144.8
+LiDAR returns 238 range 24.5 span 11.6 closing False room 4.0 at 145.6
+LiDAR returns 277 range 24.4 span 12.5 closing False room 4.0 at 146.4
+LiDAR returns 299 range 22.8 span 12.9 closing True room 4.0 at 147.2
+LiDAR returns 298 range 22.5 span 11.6 closing False room 4.0 at 148.0
+LiDAR crossing outgoing 148.64 hits 151
+LiDAR returns 200 range 22.0 span 8.8 closing False room 4.0 at 148.8
+150 [194.2 -46.8] CHECK CLEAR 0.0 km/h hazards True
+LiDAR returns 92 range 20.8 span 3.5 closing False room 4.0 at 150.4
+LiDAR returns 22 range 25.5 span 0.7 closing False room 4.0 at 151.2
+LiDAR HOLD -> RETURN at 151.36 shift 3.79 speed 0.0 m/s
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 416, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 325, in main
+    raise RuntimeError((pos,error,[(h.other_actor.type_id,h.normal_impulse) for h in hits]))
+RuntimeError: (array([194.78877256, -41.84825514]), 1.8068270121179995, [('static.unknown', <carla.libcarla.Vector3D object at 0x76fdeb9a34c0>)])

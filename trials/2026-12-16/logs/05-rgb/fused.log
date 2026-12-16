@@ -1,0 +1,30 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Delta inbound B
+Delta outbound I
+Delta entry section 2203 2766 parked
+델타 3 HOME 0.0
+델타 2 HOME 0.0
+0 [-136.8 -174.4] WAIT 0.0 km/h hazards False
+10 [-184.5 -146.4] DRIVE 40.4 km/h hazards False
+20 [-210.5  -68. ] DRIVE 22.1 km/h hazards False
+Ring 1 mean 24.8 middle 23.8 exit 21.5
+RGB + LiDAR stationary 델타 2 25.6
+LiDAR motion 2 26.32 at [-272.2  -31.2] velocity [1.8 0. ] junction [-226.  -21.]
+LiDAR LANE -> HOLD at 26.32 shift 0.23 speed 4.28 m/s
+Hazards True 26.3
+Section stop 27.04 [-213.2  -31.8] HOLD
+30 [-213.2  -31.8] APPROACH SEEN 0.0 km/h hazards True
+40 [-213.2  -31.8] APPROACH SEEN 0.0 km/h hazards True
+50 [-213.2  -31.8] APPROACH SEEN 0.0 km/h hazards True
+60 [-213.2  -31.8] APPROACH SEEN 0.0 km/h hazards True
+70 [-213.2  -31.8] APPROACH SEEN 0.0 km/h hazards True
+80 [-213.2  -31.8] APPROACH SEEN 0.0 km/h hazards True
+90 [-213.2  -31.8] APPROACH SEEN 0.0 km/h hazards True
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 445, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 331, in main
+    raise RuntimeError('Delta entry section timed out')
+RuntimeError: Delta entry section timed out

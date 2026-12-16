@@ -1,0 +1,29 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Delta inbound B
+Delta outbound I
+Delta entry section 2203 2766 parked
+델타 3 HOME 0.0
+델타 2 HOME 0.0
+0 [-136.8 -174.4] WAIT 0.0 km/h hazards False
+10 [-183.8 -147.1] DRIVE 40.5 km/h hazards False
+20 [-210.5  -68. ] DRIVE 22.1 km/h hazards False
+LiDAR bay occupied 델타 2 23.6
+Ring 1 mean 24.8 middle 23.8 exit 21.5
+30 [-225.1  -24.8] DRIVE 14.6 km/h hazards False
+LiDAR motion 2 33.12 at [-275.4  -13.2] velocity [-0.2 -2.4] junction [-270.    -51.75]
+LiDAR LANE -> HOLD at 33.12 shift -0.02 speed 4.94 m/s
+Hazards True 33.1
+Section stop 33.92 [-241.3  -26.1] HOLD
+40 [-241.3  -26.1] RECHECK BAY 0.0 km/h hazards True
+LiDAR stationary in stand 2 42.16 at [-275.5  -10.8]
+LiDAR HOLD -> RETURN at 42.16 shift 0.01 speed 0.0 m/s
+LiDAR RETURN -> LANE at 42.16 shift 0.01 speed 0.0 m/s
+Hazards False 42.2
+50 [-249.6  -32.2] DRIVE 8.1 km/h hazards False
+Section complete 50.96 s stops 1
+Actual gates 0 planned 0
+LiDAR confirmed passages 0
+LiDAR completed yields 0
+Model contacts set() physical contacts 0

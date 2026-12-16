@@ -1,0 +1,13 @@
+alpha01.zip rows 343 point frames 158 max points 36 track frames 135 motion frames 7 blocked 0 pose lag 0
+alpha02.zip rows 343 point frames 158 max points 36 track frames 135 motion frames 7 blocked 0 pose lag 0
+alpha03.zip rows 333 point frames 158 max points 37 track frames 131 motion frames 12 blocked 0 pose lag 0
+delta01.zip rows 608 point frames 371 max points 273 track frames 365 motion frames 28 blocked 0 pose lag 1
+delta02.zip rows 608 point frames 371 max points 273 track frames 365 motion frames 28 blocked 0 pose lag 0
+delta03.zip rows 608 point frames 409 max points 252 track frames 317 motion frames 41 blocked 0 pose lag 0
+dock01.zip rows 1201 point frames 463 max points 872 track frames 461 motion frames 178 blocked 199 pose lag 0
+hangarA1.zip rows 343 point frames 0 max points 0 track frames 0 motion frames 0 blocked 0 pose lag 0
+hangarA2.zip rows 333 point frames 0 max points 0 track frames 0 motion frames 0 blocked 0 pose lag 0
+hangarD1.zip rows 610 point frames 119 max points 143 track frames 97 motion frames 35 blocked 0 pose lag 0
+hangarD2.zip rows 601 point frames 117 max points 144 track frames 96 motion frames 34 blocked 0 pose lag 0
+moving01.zip rows 917 point frames 592 max points 262 track frames 550 motion frames 405 blocked 299 pose lag 0
+moving02.zip rows 875 point frames 501 max points 868 track frames 463 motion frames 384 blocked 250 pose lag 0

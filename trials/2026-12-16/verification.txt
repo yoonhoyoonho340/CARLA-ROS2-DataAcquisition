@@ -1,0 +1,22 @@
+CARLA 0.9.16 | Sketch Town | 2026-12-16 | offline
+$ python3 -m unittest discover -s tools -p "check_sketch_*.py"
+................................................................
+----------------------------------------------------------------------
+Ran 64 tests in 3.856s
+
+OK
+exit=0
+$ python3 tools/check_sketch_routes.py
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+160 station and landing pairs with requested stops only
+exit=0
+$ python3 tools/check_sketch_trace.py <6 deer sensor archives>
+trace frames mismatches first_brake_s(live_replay / front+right / lidar_only)
+deer_north 351 0 15.12 / 15.12 / 15.12
+deer_north2 349 0 14.96 / 14.96 / 14.96
+deer_north_return 351 0 15.12 / 15.12 / 15.12
+deer_south 349 0 15.12 / 15.12 / 15.12
+deer_south2 351 0 15.12 / 15.12 / 15.12
+deer_south_return 351 0 15.12 / 15.12 / 15.12
+exit=0

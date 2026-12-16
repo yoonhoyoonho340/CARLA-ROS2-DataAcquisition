@@ -1,0 +1,48 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 2655757914 shared crossing window ends 26.2
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.6 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.3] DRIVE 20.8 km/h hazards False
+30 [252.3 -20.3] DRIVE 20.8 km/h hazards False
+40 [208.7 -36. ] DRIVE 14.6 km/h hazards False
+50 [208.  -91.1] DRIVE 20.8 km/h hazards False
+델타 3 D 58.2
+LiDAR returns 44 range 38.4 span 9.1 closing False room 0.0 at 59.2
+LiDAR returns 48 range 36.9 span 9.7 closing False room 0.0 at 60.0
+60 [ 209.9 -128.1] DRIVE 9.8 km/h hazards False
+델타 1 D 63.1
+STOP 0 [ 203.4 -133.3] 64.2 events {'알파 1': 0.0, '알파 4': 0.0, '알파 2': 0.0}
+Hazards True 64.2
+델타 2 D 65.5
+Hazards False 67.3
+70 [ 200.4 -132.8] DRIVE 9.5 km/h hazards False
+델타 4 D 70.9
+80 [ 197.2 -106. ] DRIVE 14.3 km/h hazards False
+90 [168.6 -98. ] DRIVE 9.8 km/h hazards False
+LiDAR returns 37 range 37.2 span 4.9 closing False room 6.7 at 90.4
+LiDAR returns 49 range 36.0 span 9.4 closing False room 6.6 at 91.2
+STOP 1 [160.7 -91.5] 95.2 events {'알파 1': 0.0, '알파 4': 0.0, '알파 2': 0.0}
+Hazards True 95.2
+Hazards False 98.2
+100 [160.7 -90.5] DRIVE 5.7 km/h hazards False
+110 [183.8 -87.2] DRIVE 12.8 km/h hazards False
+120 [198.  -48.2] DRIVE 20.8 km/h hazards False
+LiDAR returns 37 range 51.4 span 6.2 closing False room 0.0 at 126.4
+LiDAR returns 59 range 43.6 span 9.6 closing True room 0.0 at 127.2
+LiDAR returns 67 range 35.9 span 8.0 closing True room 0.0 at 128.0
+LiDAR returns 82 range 28.5 span 6.0 closing True room 5.3 at 128.8
+LiDAR LANE -> PULL at 129.12 shift 0.0 speed 5.78 m/s
+Hazards True 129.1
+LiDAR returns 114 range 21.2 span 9.9 closing True room 8.9 at 129.6
+130 [197.4   8.8] PULL / HAZARDS 15.2 km/h hazards True
+LiDAR returns 195 range 15.2 span 10.1 closing False room 9.3 at 130.4
+LiDAR returns 449 range 9.5 span 5.4 closing False room 9.3 at 131.2
+LiDAR returns 503 range 8.2 span 5.1 closing False room 9.3 at 132.0
+LiDAR returns 345 range 8.1 span 17.9 closing False room 9.3 at 132.8
+Traceback (most recent call last):
+  File "$PROJECT/tools/preview_alpha_visit.py", line 411, in <module>
+    main()
+  File "$PROJECT/tools/preview_alpha_visit.py", line 322, in main
+    raise RuntimeError((pos,error,[(h.other_actor.type_id,h.normal_impulse) for h in hits]))
+RuntimeError: (array([191.95469664,  20.38370513]), 1.0983561710329177, [('static.unknown', <carla.libcarla.Vector3D object at 0x724db8bab300>)])

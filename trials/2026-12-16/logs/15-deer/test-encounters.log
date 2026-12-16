@@ -1,0 +1,265 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-21.9 191.9]
+Delta inbound I
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan deer I at [-27.4 190.6]
+Delta inbound I
+Delta outbound I
+seed 0
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -63.7 -197.5]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan deer B at [ -69.1 -195.7]
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-inbound 2628 Movement(key='델타 2', gate=1649, rate=39.26190476190476, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-2 2628 Movement(key='델타 2', gate=1649, rate=39.26190476190476, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-3 2628 Movement(key='델타 3', gate=1649, rate=35.84782608695652, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 1228615361
+Delta inbound B
+Delta outbound B
+Encounter plan pause 2574 Movement(key='델타 1', gate=409, rate=22, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound B
+seed 1228615361
+Delta inbound B
+Delta outbound B
+Encounter plan access 2574 Movement(key='델타 1', gate=409, rate=22, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound B
+seed 1228615361
+Delta inbound B
+Delta outbound B
+Encounter plan delayed 2574 Movement(key='델타 1', gate=409, rate=22, delay=5.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound B
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-inbound 2628 Movement(key='델타 3', gate=1774, rate=38.56521739130435, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delta-inbound 2628 Movement(key='델타 2', gate=1774, rate=42.23809523809524, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound B
+Encounter plan pause 2574 Movement(key='델타 3', gate=1210, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+Delta inbound B
+Delta outbound B
+seed 2652359219
+Delta inbound I
+Delta outbound B
+Scenario 알파 4 5437 18
+Delta inbound I
+Delta outbound B
+seed 42
+Encounter plan head-on 413 Movement(key='알파 1', gate=575, rate=14.5, delay=0.0, pause=0.0, trigger=None)
+seed 42
+seed 42
+Encounter plan overtake 757 Movement(key='알파 1', gate=575, rate=16.8, delay=0.0, pause=0.0, trigger=None)
+seed 42
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 397 Movement(key='알파 1', gate=855, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound B
+Encounter plan pause 397 Movement(key='알파 4', gate=974, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound I
+Delta outbound B
+seed 42
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan access 2574 Movement(key='델타 2', gate=1329, rate=32, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 2574 Movement(key='델타 2', gate=1329, rate=32, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan delayed 2574 Movement(key='델타 2', gate=1329, rate=32, delay=5.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan consecutive 2574 Movement(key='델타 3', gate=1210, rate=32.0, delay=0.0, pause=0.0, trigger=None) Movement(key='델타 2', gate=1329, rate=32.0, delay=5.28125, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound I
+Delta outbound I
+Encounter plan merge-shoulder 397 Movement(key='알파 1', gate=855, rate=32.0, delay=0.0, pause=0.0, trigger=None) Movement(key='알파 4', gate=974, rate=35.0, delay=0.0, pause=0.0, trigger=754)
+Delta inbound I
+Delta outbound I
+Audit dispatch 알파 1 1.0
+Audit dispatch 알파 4 60.0
+Actual movement 알파 1 60.0
+Actual gate 알파 1 60.0
+알파 1 HOME 60.0
+델타 1 HOME 60.0
+델타 4 HOME 60.0
+seed 60556223
+Delta inbound I
+Delta outbound I
+Encounter plan merge-shoulder 397 Movement(key='알파 1', gate=855, rate=32.0, delay=0.0, pause=0.0, trigger=None) Movement(key='알파 4', gate=974, rate=35.0, delay=0.0, pause=0.0, trigger=754)
+Delta inbound I
+Delta outbound I
+Audit dispatch 알파 1 1.0
+Audit dispatch 알파 4 60.0
+Actual movement 알파 1 60.0
+Actual gate 알파 1 60.0
+알파 1 HOME 60.0
+델타 1 HOME 60.0
+델타 4 HOME 60.0
+seed 42
+seed 42
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 2574 Movement(key='델타 2', gate=364, rate=22, delay=0.0, pause=6.0, trigger=None)
+Delta inbound B
+Delta outbound I
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan rear 5229 Movement(key='알파 3', gate=385, rate=20.0, delay=0.0, pause=0.0, trigger=None)
+Delta inbound B
+Delta outbound I
+Audit dispatch 알파 3 1.0
+seed 42
+Encounter plan rear 958 Movement(key='알파 3', gate=385, rate=20.0, delay=0.0, pause=0.0, trigger=None)
+Audit dispatch 알파 3 1.0
+seed 42
+Scenario 알파 4 837 20
+seed 42
+Encounter plan pause 397 Movement(key='알파 2', gate=974, rate=32, delay=0.0, pause=6.0, trigger=None)
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 1.0
+RGB + LiDAR stationary bay 0.64

@@ -1,0 +1,44 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 2655757914 shared crossing window ends 26.2
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [343.  -79.9] DRIVE 20.8 km/h hazards False
+20 [300.4 -45.6] DRIVE 20.8 km/h hazards False
+30 [252.6 -20.3] DRIVE 20.8 km/h hazards False
+40 [208.7 -35.8] DRIVE 14.6 km/h hazards False
+50 [208.  -90.8] DRIVE 20.8 km/h hazards False
+델타 3 D 58.2
+60 [ 209.9 -127.9] DRIVE 9.8 km/h hazards False
+델타 1 D 63.1
+STOP 0 [ 203.4 -133.3] 64.3 events {'알파 1': 0.0, '알파 2': 0.0, '알파 4': 0.0}
+Hazards True 64.3
+델타 2 D 65.5
+Hazards False 67.4
+70 [ 200.6 -132.9] DRIVE 9.6 km/h hazards False
+델타 4 D 70.9
+80 [ 197.3 -106.3] DRIVE 14.3 km/h hazards False
+90 [168.8 -98. ] DRIVE 9.8 km/h hazards False
+STOP 1 [160.7 -91.5] 95.3 events {'알파 1': 0.0, '알파 2': 0.0, '알파 4': 0.0}
+Hazards True 95.3
+Hazards False 98.3
+100 [160.7 -90.7] DRIVE 5.1 km/h hazards False
+110 [183.5 -87.2] DRIVE 12.6 km/h hazards False
+120 [198.  -48.6] DRIVE 20.8 km/h hazards False
+130 [198.    9.1] DRIVE 20.8 km/h hazards False
+140 [198.   65.3] DRIVE 15.7 km/h hazards False
+150 [201.5  91.1] DRIVE 6.3 km/h hazards False
+STOP 2 [202.7  91.3] 151.2 events {'알파 1': 0.0, '알파 2': 0.0, '알파 4': 0.0}
+Hazards True 151.2
+Hazards False 154.2
+160 [210.4  84.3] DRIVE 9.8 km/h hazards False
+170 [208.   48.7] DRIVE 21.9 km/h hazards False
+180 [208.9  -6.9] DRIVE 14.5 km/h hazards False
+190 [252.9 -16.8] DRIVE 20.8 km/h hazards False
+200 [301.5 -41. ] DRIVE 20.8 km/h hazards False
+210 [342.6 -76.3] DRIVE 21.6 km/h hazards False
+STOP 3 [377.7 -82.2] 219.1 events {'알파 1': 0.0, '알파 2': 0.0, '알파 4': 0.0}
+220 [377.7 -82.2] VISITED 0.0 km/h hazards False
+알파 3 D 230.0
+230 [377.7 -82.2] VISITED 0.0 km/h hazards False
+LiDAR completed yields 0
+Model contacts {'알파 3'} physical contacts 0

@@ -1,0 +1,18 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 4118190373
+Delta inbound B
+Delta outbound B
+Encounter plan delayed 2574 Movement(key='델타 2', gate=1210, rate=32, delay=5.0, pause=0.0, trigger=None)
+Alpha entry section 468 713
+알파 2 HOME 0.0
+0 [216.3 -26.1] WAIT 0.0 km/h hazards False
+10 [208.  -46.5] DRIVE 9.8 km/h hazards False
+RGB + LiDAR stationary 알파 2 19.04
+20 [214.6 -84.5] DRIVE 14.7 km/h hazards False
+Section complete 26.64 s stops 0
+Frame lag (LiDAR GNSS IMU display front right rear left) [((0, 0, 0, 2, 2, 2, 2, 2), 332), ((0, 0, 0, 1, 2, 2, 2, 2), 1)]
+Actual gates 0 planned 0
+LiDAR confirmed passages 0
+LiDAR completed yields 0
+Model contacts set() physical contacts 0

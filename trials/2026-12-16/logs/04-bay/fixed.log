@@ -1,0 +1,100 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Delta inbound B
+Delta outbound I
+Encounter plan pause 397 Movement(key='알파 1', gate=855, rate=32, delay=0.0, pause=6.0, trigger=None)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.6 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.2 -45.2] DRIVE 20.8 km/h hazards False
+델타 2 HOME 29.4
+30 [254.7 -20.2] DRIVE 13.3 km/h hazards False
+델타 3 HOME 31.8
+Audit dispatch 알파 1 37.2
+Actual movement 알파 1 37.28
+40 [241.6 -21.6] DRIVE 3.4 km/h hazards False
+50 [232.4 -23.4] DRIVE 3.4 km/h hazards False
+LiDAR motion 2 60.08 at [175.3 -21. ] velocity [2.3 0.1] junction [203. -21.]
+LiDAR LANE -> HOLD at 60.08 shift 0.05 speed 0.94 m/s
+Hazards True 60.1
+60 [223.  -24.5] APPROACH SEEN 3.4 km/h hazards True
+DEBUG 60.9 [(2, 0.0, array([180.25, -20.92]), array([203., -21.]), False)] observed []
+LiDAR occupied 2 62.08
+DEBUG 62.5 [(2, 0.0, array([191.67, -20.84]), array([203., -21.]), True)] observed []
+Actual gate 알파 1 63.92
+DEBUG 64.1 [(2, 0.0, array([199.14, -24.58]), array([203., -21.]), True)] observed []
+DEBUG 65.7 [(2, 0.0, array([199.14, -24.58]), array([203., -21.]), True)] observed []
+DEBUG 67.3 [(2, 0.0, array([199.14, -24.58]), array([203., -21.]), True)] observed []
+DEBUG 68.9 [(2, 0.0, array([199.14, -24.58]), array([203., -21.]), True)] observed []
+70 [223.  -24.6] CROSSING 0.0 km/h hazards True
+DEBUG 70.5 [(2, 0.0, array([201.09, -27.18]), array([203., -21.]), True)] observed []
+DEBUG 72.1 [(2, 0.0, array([205.53, -37.13]), array([203., -21.]), True)] observed []
+LiDAR outgoing 2 72.4
+LiDAR HOLD -> RETURN at 73.44 shift 0.05 speed 0.0 m/s
+LiDAR RETURN -> LANE at 73.44 shift 0.05 speed 0.0 m/s
+Hazards False 73.5
+80 [216.3 -26.5] DRIVE 10.8 km/h hazards False
+알파 1 HOME 89.5
+90 [208. -55.] DRIVE 11.4 km/h hazards False
+LiDAR bay occupied 알파 1 99.28
+100 [ 208.1 -108. ] DRIVE 15.1 km/h hazards False
+110 [ 204.5 -133.1] DRIVE 5.5 km/h hazards False
+STOP 0 [ 203.6 -133.2] 111.0
+Hazards True 111.0
+Hazards False 114.0
+120 [ 195.6 -126.2] DRIVE 9.8 km/h hazards False
+130 [206.9 -93.2] DRIVE 18.2 km/h hazards False
+140 [ 263.5 -101.1] DRIVE 29.8 km/h hazards False
+150 [ 293.3 -189.2] DRIVE 40.2 km/h hazards False
+160 [ 231.  -247.6] DRIVE 40.2 km/h hazards False
+170 [ 120.9 -241. ] DRIVE 40.2 km/h hazards False
+180 [  12.5 -216.5] DRIVE 40.2 km/h hazards False
+190 [ -95.2 -187.5] DRIVE 40.2 km/h hazards False
+200 [-193.5 -137.6] DRIVE 40.2 km/h hazards False
+210 [-209.7  -51.7] DRIVE 22.7 km/h hazards False
+Ring 1 mean 36.3 middle 39.2 exit 21.5
+LiDAR motion 11 211.92 at [-274.3  -33.6] velocity [-0. -2.] junction [-270.    -51.75]
+LiDAR LANE -> HOLD at 211.92 shift 0.11 speed 5.97 m/s
+Hazards True 211.9
+DEBUG 212.9 [(11, 0.0, array([-274.63,  -31.27]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 6, array([-274.63,  -31.27])), ('델타 3', 20, array([-272.48,  -10.5 ]))]
+DEBUG 214.5 [(11, 0.0, array([-274.64,  -31.27]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 6, array([-274.64,  -31.27])), ('델타 3', 16, array([-272.5 ,   -9.26]))]
+DEBUG 216.1 [(11, 0.0, array([-274.64,  -31.27]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 6, array([-274.64,  -31.27])), ('델타 3', 16, array([-272.5 ,   -9.26]))]
+DEBUG 217.7 [(11, 0.0, array([-274.64,  -31.27]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 6, array([-274.64,  -31.27])), ('델타 3', 16, array([-272.5 ,   -9.26]))]
+DEBUG 219.3 [(11, 0.0, array([-274.64,  -31.27]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 6, array([-274.64,  -31.27])), ('델타 3', 16, array([-272.5 ,   -9.26]))]
+220 [-210.3  -39.1] CHECK CLEAR 0.0 km/h hazards True
+LiDAR stationary in stand 11 220.8 at [-275.5  -31.3]
+LiDAR HOLD -> RETURN at 220.8 shift 0.16 speed 0.0 m/s
+LiDAR RETURN -> LANE at 220.8 shift 0.16 speed 0.0 m/s
+Hazards False 220.9
+230 [-217.6  -27.5] DRIVE 12.5 km/h hazards False
+LiDAR motion 12 235.2 at [-275.3  -13.2] velocity [-0.2 -2.4] junction [-270.    -51.75]
+LiDAR LANE -> HOLD at 235.2 shift -0.02 speed 4.82 m/s
+Hazards True 235.2
+DEBUG 235.3 [(12, 0.0, array([-275.15,  -10.82]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 75, array([-275.23,  -31.22])), ('델타 3', 78, array([-275.15,  -10.82]))]
+LiDAR bay occupied 델타 2 236.08
+DEBUG 236.9 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 238.5 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 240.1 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+240 [-241.7  -26.1] RECHECK BAY 0.0 km/h hazards True
+DEBUG 241.7 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 243.3 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 244.9 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 246.5 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+250 [-241.7  -26.1] RECHECK BAY 0.0 km/h hazards True
+DEBUG 251.3 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 252.9 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 254.5 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 256.1 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 257.7 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 259.3 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+260 [-241.7  -26.1] RECHECK BAY 0.0 km/h hazards True
+DEBUG 260.9 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 262.5 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 264.1 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 265.7 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+DEBUG 267.3 [(12, 0.0, array([-275.25,  -10.79]), array([-270.  ,  -51.75]), False)] observed [('델타 2', 79, array([-275.49,  -31.32])), ('델타 3', 99, array([-275.25,  -10.79]))]
+Stop stalled replay
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0

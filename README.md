@@ -1,5 +1,20 @@
 # 🚗 CARLA-ROS2-DataAcquisition
 
+## Sketch Town 셔틀 시연
+
+[설치 및 실행 가이드](SKETCH_TOWN.md) · [시행착오와 검증 기록](trials/2026-12-16/README.md) · [v1~v8 실험](trials/TRIALS_KO.md) · [시점별 백업](trials/snapshots/) · [주행 코드](tools/preview_alpha_visit.py)
+
+스테이션과 랜딩에서 알파·델타 방문 순서를 지정합니다. 셔틀은 LiDAR로 움직임을 추적하고, `--rgb`를 켜면 네 방향 카메라로 주기 위치의 정지 물체를 검증합니다. 북단이나 남단을 포함한 전체 경로에서는 왕복 중 고라니가 한 번 횡단합니다. 좌우회전 5m 전부터 해당 방향지시등을 켭니다.
+
+CARLA 0.9.16 서버에 Sketch Town을 불러온 뒤 저장소 루트에서 실행합니다.
+
+```bash
+export PYTHONPATH="$PWD/src/collision_avoidance_system${PYTHONPATH:+:$PYTHONPATH}"
+python3 tools/preview_alpha_visit.py --mode landing --rgb --via A1 D2 D3 A4
+```
+
+## CARLA + ROS 2
+
 A self-driving car stack on **CARLA 0.9.16** + **ROS 2 Jazzy**: waypoint navigation with
 collision avoidance (AEB), goal selection from RViz, keyboard manual control, NPC traffic,
 and a **YOLOPX dataset recorder** (images + detection / drivable-area / lane-line annotations).
@@ -26,7 +41,7 @@ migrated from CARLA 0.9.15 to 0.9.16 with the ROS bridge switched to the
 검증 환경은 **Ubuntu 24.04 x86-64, ROS 2 Jazzy, Python 3.12, CARLA 0.9.16, Town05_Opt**입니다. 아래 Ubuntu 설치 절차로 ROS와 시뮬레이터를 준비한 뒤 두 터미널을 사용하세요. 첫 터미널의 CARLA와 ROS 프로세스는 주행 동안 열어 둡니다.
 
 ```bash
-git clone https://github.com/76dot1/CARLA-ROS2-DataAcquisition.git
+git clone --single-branch --branch sketch-hazards-trials https://github.com/yoonhoyoonho340/CARLA-ROS2-DataAcquisition.git
 cd CARLA-ROS2-DataAcquisition
 bash tools/setup.sh
 bash tools/start_lane_course.sh

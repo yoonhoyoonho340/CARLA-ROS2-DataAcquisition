@@ -1,0 +1,170 @@
+"""Offline checks of motion, independent LiDAR evidence and mission geometry."""
+from contextlib import redirect_stdout
+import io
+from pathlib import Path
+import unittest
+
+import numpy as np
+
+import preview_alpha_visit as demo
+from sketch_encounters import KINDS
+
+
+class LidarPanelTests(unittest.TestCase):
+    def test_full_range_in_every_direction(self):
+        angles = np.deg2rad(np.arange(360))
+        points = demo.LIDAR_RANGE_M*np.column_stack((np.cos(angles),np.sin(angles)))
+        panel = demo.lidar_panel(points)
+        self.assertEqual(panel.shape,(150,140,3))
+        for x,y in np.rint([70,82]+65*np.column_stack((np.sin(angles),-np.cos(angles)))).astype(int):
+            self.assertTupleEqual(tuple(panel[y,x]),(0,255,185))
+        self.assertEqual(demo.lidar_panel(points[:0]).shape,panel.shape)
+
+
+class EncounterTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        xml = Path(__file__).resolve().parents[1]/'maps/sketch_town_wide.xodr'
+        cls.town = demo.carla.Map('map',xml.read_text())
+        cls.roads = demo.vehicle_network(cls.town)[0]
+        cls.layout = tuple(demo.placements(cls.town))
+
+    def plan(self, codes, kind, mode='station', seed=42, south=False):
+        labels = (dict(demo.named_hangars(self.layout)) if mode=='station'
+                  else demo.parking_stops(self.layout))
+        selected = [('알파 ' if k[0]=='A' else '델타 ')+k[1] for k in codes]
+        sim = demo.Traffic(labels,seed,mode,selected,tour=True,requested=kind)
+        mission = demo.sketch_routes.schedule(self.town,self.roads,codes,demo.resample,sim,south)
+        baseline = demo.sketch_routes.build(self.town,self.roads,codes,demo.resample,mode=='landing',south)
+        np.testing.assert_array_equal(mission[0],baseline[0])
+        self.assertEqual(mission[4],baseline[4])
+        return sim,mission
+
+    def test_demo_seed(self):
+        sim,_ = self.plan(['D4','A2','A3'],'auto',seed=2652359219,south=True)
+        self.assertEqual(sim.scenario,('알파 4',5437,18))
+        self.assertIsNotNone(sim.crossing_gate)
+
+    def test_served_bay_only_after_dropoff(self):
+        sim,mission = self.plan(['A3','A4'],'rear')
+        key,i,_ = sim.scenario
+        self.assertEqual(key,'알파 3')
+        sim.update(None,0.,mission[0][i],0.,i,())
+        self.assertFalse(sim.announced)
+        sim.update(None,1.,mission[0][i],0.,i,sim.selected)
+        self.assertEqual(len(sim.announced),1)
+
+    def test_rear_only_at_alpha(self):
+        with self.assertRaisesRegex(ValueError,'rear unavailable'):
+            self.plan(['D3','D4'],'rear')
+        sim,_ = self.plan(['D3','D4'],'auto')
+        self.assertIsNotNone(sim.scenario)
+        self.assertNotEqual(sim.kind,'rear')
+        sim,mission = self.plan(['D3','A4'],'rear')
+        key,i,_ = sim.scenario
+        self.assertEqual(key,'알파 3')
+        self.assertGreater(i,mission[4][1])
+        route = mission[0]
+        self.assertLess((sim.tracks[key][0][0]-route[i])@(route[i+1]-route[i]),0)
+        sim.update(None,0.,route[mission[4][0]],0.,mission[4][0],())
+        self.assertFalse(sim.announced)
+        sim.update(None,1.,route[i],0.,i,sim.selected)
+        self.assertEqual(len(sim.announced),1)
+
+    def test_merge_shoulder(self):
+        for seed in (42,60556223):
+            sim,mission = self.plan(['A1','A4','D1','D4'],'merge-shoulder','landing',seed)
+            route = mission[0]
+            _,i,_ = sim.scenario
+            sim.update(None,1.,route[i],0.,i,())
+            self.assertEqual(sim.announced,{'알파 1'})
+            m = sim.movements['알파 1']
+            path = sim.tracks[m.key][0]
+            self.assertLess(path[m.gate+120,1],path[m.gate,1]-15)
+            j = sim.movements['알파 4'].trigger
+            self.assertGreater(j,i)
+            sim.update(None,60.,route[j],0.,j,())
+            self.assertEqual(sim.announced,{'알파 1','알파 4'})
+        with self.assertRaises(ValueError):
+            self.plan(['A1','A4'],'merge-shoulder','station')
+
+    def test_directional_routes(self):
+        for kind in ('head-on','overtake'):
+            sim,mission = self.plan(['A2','A3'],kind)
+            key,i,_ = sim.scenario
+            self.assertEqual(key,'알파 1')
+            self.assertEqual(i>mission[4][0],kind=='overtake')
+            self.assertNotIn(key,sim.selected)
+            with self.assertRaises(ValueError):
+                self.plan(['A2','A3','A1'],kind)
+
+    def test_delta_inbound_selects_only_unvisited_bays(self):
+        for last in ('D2','D3'):
+            sim,_ = self.plan(['D1','D4',last],'delta-inbound','landing')
+            self.assertEqual(sim.scenario[0],'델타 3' if last=='D2' else '델타 2')
+        with self.assertRaises(ValueError):
+            self.plan(['D1','D4','D2','D3'],'delta-inbound','landing')
+
+    def test_delta_background_arrival(self):
+        for kind in ('delta-inbound','delta-2','delta-3'):
+            sim,mission = self.plan(['D1','D4'],kind,'landing')
+            key,i,_ = sim.scenario
+            self.assertNotIn(key,sim.selected)
+            self.assertEqual(len(mission[4]),3)
+            self.assertIn(key,('델타 2','델타 3'))
+            move = sim.movements[key]
+            path = sim.tracks[key][0]
+            self.assertLess(abs(path[move.gate,0]+263),1.)
+            self.assertLess(path[-1,0],-270)
+            self.assertGreater(path[0,0],-10)
+            self.assertEqual(path[0,1],-99)  # third in line, ahead of idle traffic
+        with self.assertRaises(ValueError):
+            self.plan(['D1','D4','D2'],'delta-2','landing')
+
+    def test_motion(self):
+        for kind in KINDS:
+            with self.subTest(kind=kind),redirect_stdout(io.StringIO()):
+                sim,mission = self.plan(['A4'] if kind=='rear' else ['A2'],kind)
+                _,i,_ = sim.scenario
+                where = mission[0][i]
+                if kind=='rear':
+                    self.assertEqual(sim.scenario[0],'알파 3')
+                    self.assertGreater(i,mission[4][0])
+                sim.update(None,0.,where,0.,i-1,())
+                self.assertFalse(sim.announced)
+                sim.update(None,1.,where,0.,i,())
+                moves = list(sim.movements.values())
+                self.assertEqual(len(moves),2 if kind in ('consecutive','simultaneous') else 1)
+                self.assertEqual(len(sim.announced),len(moves))
+                m = moves[0]
+                if kind=='delayed':
+                    self.assertEqual(m.index(4.9),0)
+                    self.assertGreater(m.index(5.2),0)
+                if kind=='pause':
+                    at = m.gate/m.rate
+                    self.assertEqual(m.index(at+5.9),m.gate)
+                    self.assertGreater(m.index(at+6.2),m.gate)
+                if len(moves)==2:
+                    b = moves[1]
+                    self.assertGreaterEqual(b.delay+b.gate/b.rate-m.gate/m.rate,8.99)
+                    if kind=='simultaneous':
+                        self.assertLess(b.delay,m.gate/m.rate)
+                        u,v = [sim.tracks[o.key][0][o.gate]-sim.tracks[o.key][0][o.gate-60] for o in moves]
+                        self.assertLess(u@v,0)
+                    else:
+                        self.assertGreater(b.delay,0)
+                for t in np.arange(1,90,.2):
+                    sim.update(None,t,where,0.,i,())
+                self.assertEqual(sim.actual,set(sim.movements))
+                self.assertFalse(sim.contacts)
+                self.assertEqual(len(sim.announced),len(moves))
+
+    def test_landing(self):
+        for kind in ('access','pause','delayed','consecutive'):
+            sim,_ = self.plan(['D2','D3'],kind,'landing')
+            self.assertEqual(sim.kind,kind)
+            self.assertTrue(set(sim.movements).issubset(sim.selected))
+
+
+if __name__=='__main__':
+    unittest.main()

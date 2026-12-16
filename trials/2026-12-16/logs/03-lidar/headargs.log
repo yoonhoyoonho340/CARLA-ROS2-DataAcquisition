@@ -1,0 +1,57 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed 42
+Encounter plan head-on 413 Movement(key='알파 1', gate=575, rate=14.5, delay=0.0, pause=0.0, trigger=None)
+0 [377.7 -85.7] WAIT 0.0 km/h hazards False
+10 [342.7 -79.9] DRIVE 20.8 km/h hazards False
+20 [300.5 -45.7] DRIVE 20.8 km/h hazards False
+30 [255.  -20.2] DRIVE 13.6 km/h hazards False
+40 [241.7 -21.6] DRIVE 3.4 km/h hazards False
+Audit dispatch 알파 1 44.08
+Actual movement 알파 1 44.16
+50 [232.4 -23.4] DRIVE 3.4 km/h hazards False
+60 [223.1 -24.5] DRIVE 3.4 km/h hazards False
+LiDAR motion 1 69.12 at [200.9 -97.6] velocity [-2.1  1.7] junction [203. -91.]
+LiDAR occupied 1 69.12
+LiDAR direction head-on 69.2
+70 [208.2 -39.8] DRIVE 9.1 km/h hazards False
+LiDAR LANE -> PULL at 70.64 shift 0.07 speed 2.73 m/s
+Hazards True 70.6
+LiDAR PULL -> HOLD at 76.64 shift 3.82 speed 0.01 m/s
+80 [211.8 -56.6] APPROACH SEEN 0.0 km/h hazards True
+LiDAR alongside head-on 80.96
+LiDAR edge pass head-on 82.64 shift 3.82
+Actual gate 알파 1 83.76
+LiDAR passed head-on 89.12
+90 [211.8 -56.6] CHECK CLEAR 0.0 km/h hazards True
+LiDAR HOLD -> RETURN at 90.16 shift 3.82 speed 0.0 m/s
+LiDAR RETURN -> LANE at 96.08 shift 0.33 speed 3.93 m/s
+Hazards False 96.1
+100 [200.9 -86.8] DRIVE 18.0 km/h hazards False
+110 [166.4 -97.9] DRIVE 9.6 km/h hazards False
+STOP 0 [160.7 -92. ] 114.4
+Hazards True 114.4
+Hazards False 117.4
+120 [160.8 -89.4] DRIVE 9.3 km/h hazards False
+130 [186.4 -86. ] DRIVE 14.5 km/h hazards False
+140 [198. -58.] DRIVE 11.4 km/h hazards False
+150 [198.   -3.2] DRIVE 20.7 km/h hazards False
+160 [188.8  43.1] DRIVE 16.5 km/h hazards False
+170 [161.3  46.3] DRIVE 7.8 km/h hazards False
+알파 1 D 170.6
+STOP 1 [160.7  48.2] 171.6
+Hazards True 171.6
+Hazards False 174.6
+180 [165.9  56. ] DRIVE 9.7 km/h hazards False
+190 [198.7  46.5] DRIVE 19.2 km/h hazards False
+200 [208.2  -2.9] DRIVE 18.0 km/h hazards False
+210 [248.3 -17.1] DRIVE 20.6 km/h hazards False
+220 [298.3 -36.7] DRIVE 20.7 km/h hazards False
+230 [337.2 -75.4] DRIVE 18.6 km/h hazards False
+STOP 2 [377.7 -82.2] 240.1
+240 [377.7 -82.2] VISITED 0.3 km/h hazards False
+250 [377.7 -82.2] VISITED 0.0 km/h hazards False
+Actual gates 1 planned 1
+LiDAR confirmed passages 1
+LiDAR completed yields 1
+Model contacts set() physical contacts 0
